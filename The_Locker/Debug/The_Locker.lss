@@ -1,0 +1,2496 @@
+
+The_Locker.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000dac  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         0000009a  00800060  00000dac  00000e40  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          00000006  008000fa  008000fa  00000eda  2**0
+                  ALLOC
+  3 .stab         000006cc  00000000  00000000  00000edc  2**2
+                  CONTENTS, READONLY, DEBUGGING
+  4 .stabstr      00000085  00000000  00000000  000015a8  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  5 .debug_aranges 00000120  00000000  00000000  00001630  2**3
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00001206  00000000  00000000  00001750  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 000005d4  00000000  00000000  00002956  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   00000867  00000000  00000000  00002f2a  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  00000298  00000000  00000000  00003794  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    0000035b  00000000  00000000  00003a2c  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00000c42  00000000  00000000  00003d87  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000030  00000000  00000000  000049c9  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+   4:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+   8:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+   c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  10:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  14:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  18:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  1c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  20:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  24:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  28:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  2c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  30:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  34:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  38:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  3c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  40:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  44:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  48:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  4c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+  50:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+
+00000054 <__ctors_end>:
+  54:	11 24       	eor	r1, r1
+  56:	1f be       	out	0x3f, r1	; 63
+  58:	cf e5       	ldi	r28, 0x5F	; 95
+  5a:	d8 e0       	ldi	r29, 0x08	; 8
+  5c:	de bf       	out	0x3e, r29	; 62
+  5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_copy_data>:
+  60:	10 e0       	ldi	r17, 0x00	; 0
+  62:	a0 e6       	ldi	r26, 0x60	; 96
+  64:	b0 e0       	ldi	r27, 0x00	; 0
+  66:	ec ea       	ldi	r30, 0xAC	; 172
+  68:	fd e0       	ldi	r31, 0x0D	; 13
+  6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+  6c:	05 90       	lpm	r0, Z+
+  6e:	0d 92       	st	X+, r0
+  70:	aa 3f       	cpi	r26, 0xFA	; 250
+  72:	b1 07       	cpc	r27, r17
+  74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+
+00000076 <__do_clear_bss>:
+  76:	11 e0       	ldi	r17, 0x01	; 1
+  78:	aa ef       	ldi	r26, 0xFA	; 250
+  7a:	b0 e0       	ldi	r27, 0x00	; 0
+  7c:	01 c0       	rjmp	.+2      	; 0x80 <.do_clear_bss_start>
+
+0000007e <.do_clear_bss_loop>:
+  7e:	1d 92       	st	X+, r1
+
+00000080 <.do_clear_bss_start>:
+  80:	a0 30       	cpi	r26, 0x00	; 0
+  82:	b1 07       	cpc	r27, r17
+  84:	e1 f7       	brne	.-8      	; 0x7e <.do_clear_bss_loop>
+  86:	0e 94 46 05 	call	0xa8c	; 0xa8c <main>
+  8a:	0c 94 d4 06 	jmp	0xda8	; 0xda8 <_exit>
+
+0000008e <__bad_interrupt>:
+  8e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000092 <EEPROM_WRITE>:
+#include "std_types.h"
+#include "std_macros.h"
+
+void EEPROM_WRITE(uint16 add, uint8 data)
+{
+	EEARL = (uint8)add;
+  92:	8e bb       	out	0x1e, r24	; 30
+	EEARH = (uint8)(add>>8);
+  94:	9f bb       	out	0x1f, r25	; 31
+	
+	EEDR = data;
+  96:	6d bb       	out	0x1d, r22	; 29
+	
+	SET_BIT(EECR, EEMWE);
+  98:	e2 9a       	sbi	0x1c, 2	; 28
+	SET_BIT(EECR, EEWE);
+  9a:	e1 9a       	sbi	0x1c, 1	; 28
+	
+	while(READ_BIT(EECR, EEWE));
+  9c:	e1 99       	sbic	0x1c, 1	; 28
+  9e:	fe cf       	rjmp	.-4      	; 0x9c <EEPROM_WRITE+0xa>
+}
+  a0:	08 95       	ret
+
+000000a2 <EEPROM_READ>:
+
+
+uint8 EEPROM_READ(uint16 add)
+{
+	EEARL = (uint8)add;
+  a2:	8e bb       	out	0x1e, r24	; 30
+	EEARH = (uint8)(add>>8);
+  a4:	9f bb       	out	0x1f, r25	; 31
+	
+	SET_BIT(EECR, EERE);
+  a6:	e0 9a       	sbi	0x1c, 0	; 28
+	
+	return EEDR;
+  a8:	8d b3       	in	r24, 0x1d	; 29
+	
+	
+  aa:	08 95       	ret
+
+000000ac <GPIO_SET_PIN_DIR>:
+#include "GPIO.h"
+
+
+void GPIO_SET_PIN_DIR(uint8 port, uint8 pin, uint8 dir)
+{
+	switch(port)
+  ac:	84 34       	cpi	r24, 0x44	; 68
+  ae:	09 f4       	brne	.+2      	; 0xb2 <GPIO_SET_PIN_DIR+0x6>
+  b0:	71 c0       	rjmp	.+226    	; 0x194 <GPIO_SET_PIN_DIR+0xe8>
+  b2:	85 34       	cpi	r24, 0x45	; 69
+  b4:	48 f4       	brcc	.+18     	; 0xc8 <GPIO_SET_PIN_DIR+0x1c>
+  b6:	82 34       	cpi	r24, 0x42	; 66
+  b8:	99 f1       	breq	.+102    	; 0x120 <GPIO_SET_PIN_DIR+0x74>
+  ba:	83 34       	cpi	r24, 0x43	; 67
+  bc:	08 f0       	brcs	.+2      	; 0xc0 <GPIO_SET_PIN_DIR+0x14>
+  be:	4d c0       	rjmp	.+154    	; 0x15a <GPIO_SET_PIN_DIR+0xae>
+  c0:	81 34       	cpi	r24, 0x41	; 65
+  c2:	09 f0       	breq	.+2      	; 0xc6 <GPIO_SET_PIN_DIR+0x1a>
+  c4:	83 c0       	rjmp	.+262    	; 0x1cc <GPIO_SET_PIN_DIR+0x120>
+  c6:	0f c0       	rjmp	.+30     	; 0xe6 <GPIO_SET_PIN_DIR+0x3a>
+  c8:	82 36       	cpi	r24, 0x62	; 98
+  ca:	51 f1       	breq	.+84     	; 0x120 <GPIO_SET_PIN_DIR+0x74>
+  cc:	83 36       	cpi	r24, 0x63	; 99
+  ce:	20 f4       	brcc	.+8      	; 0xd8 <GPIO_SET_PIN_DIR+0x2c>
+  d0:	81 36       	cpi	r24, 0x61	; 97
+  d2:	09 f0       	breq	.+2      	; 0xd6 <GPIO_SET_PIN_DIR+0x2a>
+  d4:	7b c0       	rjmp	.+246    	; 0x1cc <GPIO_SET_PIN_DIR+0x120>
+  d6:	07 c0       	rjmp	.+14     	; 0xe6 <GPIO_SET_PIN_DIR+0x3a>
+  d8:	83 36       	cpi	r24, 0x63	; 99
+  da:	09 f4       	brne	.+2      	; 0xde <GPIO_SET_PIN_DIR+0x32>
+  dc:	3e c0       	rjmp	.+124    	; 0x15a <GPIO_SET_PIN_DIR+0xae>
+  de:	84 36       	cpi	r24, 0x64	; 100
+  e0:	09 f0       	breq	.+2      	; 0xe4 <GPIO_SET_PIN_DIR+0x38>
+  e2:	74 c0       	rjmp	.+232    	; 0x1cc <GPIO_SET_PIN_DIR+0x120>
+  e4:	57 c0       	rjmp	.+174    	; 0x194 <GPIO_SET_PIN_DIR+0xe8>
+	{
+		case'A':
+		case'a':
+			if(GPIO_PIN_OUTPUT == dir) 
+  e6:	41 30       	cpi	r20, 0x01	; 1
+  e8:	69 f4       	brne	.+26     	; 0x104 <GPIO_SET_PIN_DIR+0x58>
+			{
+				SET_BIT(DDRA, pin);
+  ea:	2a b3       	in	r18, 0x1a	; 26
+  ec:	81 e0       	ldi	r24, 0x01	; 1
+  ee:	90 e0       	ldi	r25, 0x00	; 0
+  f0:	ac 01       	movw	r20, r24
+  f2:	02 c0       	rjmp	.+4      	; 0xf8 <GPIO_SET_PIN_DIR+0x4c>
+  f4:	44 0f       	add	r20, r20
+  f6:	55 1f       	adc	r21, r21
+  f8:	6a 95       	dec	r22
+  fa:	e2 f7       	brpl	.-8      	; 0xf4 <GPIO_SET_PIN_DIR+0x48>
+  fc:	ba 01       	movw	r22, r20
+  fe:	62 2b       	or	r22, r18
+ 100:	6a bb       	out	0x1a, r22	; 26
+ 102:	08 95       	ret
+			}
+			else
+			{
+				CLR_BIT(DDRA, pin);
+ 104:	2a b3       	in	r18, 0x1a	; 26
+ 106:	81 e0       	ldi	r24, 0x01	; 1
+ 108:	90 e0       	ldi	r25, 0x00	; 0
+ 10a:	ac 01       	movw	r20, r24
+ 10c:	02 c0       	rjmp	.+4      	; 0x112 <GPIO_SET_PIN_DIR+0x66>
+ 10e:	44 0f       	add	r20, r20
+ 110:	55 1f       	adc	r21, r21
+ 112:	6a 95       	dec	r22
+ 114:	e2 f7       	brpl	.-8      	; 0x10e <GPIO_SET_PIN_DIR+0x62>
+ 116:	ba 01       	movw	r22, r20
+ 118:	60 95       	com	r22
+ 11a:	62 23       	and	r22, r18
+ 11c:	6a bb       	out	0x1a, r22	; 26
+ 11e:	08 95       	ret
+			}
+			break;
+			
+		case'B':
+		case'b':
+			if(GPIO_PIN_OUTPUT == dir)
+ 120:	41 30       	cpi	r20, 0x01	; 1
+ 122:	69 f4       	brne	.+26     	; 0x13e <GPIO_SET_PIN_DIR+0x92>
+			{
+				SET_BIT(DDRB, pin);
+ 124:	27 b3       	in	r18, 0x17	; 23
+ 126:	81 e0       	ldi	r24, 0x01	; 1
+ 128:	90 e0       	ldi	r25, 0x00	; 0
+ 12a:	ac 01       	movw	r20, r24
+ 12c:	02 c0       	rjmp	.+4      	; 0x132 <GPIO_SET_PIN_DIR+0x86>
+ 12e:	44 0f       	add	r20, r20
+ 130:	55 1f       	adc	r21, r21
+ 132:	6a 95       	dec	r22
+ 134:	e2 f7       	brpl	.-8      	; 0x12e <GPIO_SET_PIN_DIR+0x82>
+ 136:	ba 01       	movw	r22, r20
+ 138:	62 2b       	or	r22, r18
+ 13a:	67 bb       	out	0x17, r22	; 23
+ 13c:	08 95       	ret
+			}
+			else
+			{
+				CLR_BIT(DDRB,pin);
+ 13e:	27 b3       	in	r18, 0x17	; 23
+ 140:	81 e0       	ldi	r24, 0x01	; 1
+ 142:	90 e0       	ldi	r25, 0x00	; 0
+ 144:	ac 01       	movw	r20, r24
+ 146:	02 c0       	rjmp	.+4      	; 0x14c <GPIO_SET_PIN_DIR+0xa0>
+ 148:	44 0f       	add	r20, r20
+ 14a:	55 1f       	adc	r21, r21
+ 14c:	6a 95       	dec	r22
+ 14e:	e2 f7       	brpl	.-8      	; 0x148 <GPIO_SET_PIN_DIR+0x9c>
+ 150:	ba 01       	movw	r22, r20
+ 152:	60 95       	com	r22
+ 154:	62 23       	and	r22, r18
+ 156:	67 bb       	out	0x17, r22	; 23
+ 158:	08 95       	ret
+			}
+			break;
+			
+		case'C':
+		case'c':
+			if(GPIO_PIN_OUTPUT == dir)
+ 15a:	41 30       	cpi	r20, 0x01	; 1
+ 15c:	69 f4       	brne	.+26     	; 0x178 <GPIO_SET_PIN_DIR+0xcc>
+			{
+				SET_BIT(DDRC, pin);
+ 15e:	24 b3       	in	r18, 0x14	; 20
+ 160:	81 e0       	ldi	r24, 0x01	; 1
+ 162:	90 e0       	ldi	r25, 0x00	; 0
+ 164:	ac 01       	movw	r20, r24
+ 166:	02 c0       	rjmp	.+4      	; 0x16c <GPIO_SET_PIN_DIR+0xc0>
+ 168:	44 0f       	add	r20, r20
+ 16a:	55 1f       	adc	r21, r21
+ 16c:	6a 95       	dec	r22
+ 16e:	e2 f7       	brpl	.-8      	; 0x168 <GPIO_SET_PIN_DIR+0xbc>
+ 170:	ba 01       	movw	r22, r20
+ 172:	62 2b       	or	r22, r18
+ 174:	64 bb       	out	0x14, r22	; 20
+ 176:	08 95       	ret
+			}
+			else
+			{
+				CLR_BIT(DDRC,pin);
+ 178:	24 b3       	in	r18, 0x14	; 20
+ 17a:	81 e0       	ldi	r24, 0x01	; 1
+ 17c:	90 e0       	ldi	r25, 0x00	; 0
+ 17e:	ac 01       	movw	r20, r24
+ 180:	02 c0       	rjmp	.+4      	; 0x186 <GPIO_SET_PIN_DIR+0xda>
+ 182:	44 0f       	add	r20, r20
+ 184:	55 1f       	adc	r21, r21
+ 186:	6a 95       	dec	r22
+ 188:	e2 f7       	brpl	.-8      	; 0x182 <GPIO_SET_PIN_DIR+0xd6>
+ 18a:	ba 01       	movw	r22, r20
+ 18c:	60 95       	com	r22
+ 18e:	62 23       	and	r22, r18
+ 190:	64 bb       	out	0x14, r22	; 20
+ 192:	08 95       	ret
+			}
+			break;
+		
+		case'D':
+		case'd':
+			if(GPIO_PIN_OUTPUT == dir)
+ 194:	41 30       	cpi	r20, 0x01	; 1
+ 196:	69 f4       	brne	.+26     	; 0x1b2 <GPIO_SET_PIN_DIR+0x106>
+			{
+				SET_BIT(DDRD, pin);
+ 198:	21 b3       	in	r18, 0x11	; 17
+ 19a:	81 e0       	ldi	r24, 0x01	; 1
+ 19c:	90 e0       	ldi	r25, 0x00	; 0
+ 19e:	ac 01       	movw	r20, r24
+ 1a0:	02 c0       	rjmp	.+4      	; 0x1a6 <GPIO_SET_PIN_DIR+0xfa>
+ 1a2:	44 0f       	add	r20, r20
+ 1a4:	55 1f       	adc	r21, r21
+ 1a6:	6a 95       	dec	r22
+ 1a8:	e2 f7       	brpl	.-8      	; 0x1a2 <GPIO_SET_PIN_DIR+0xf6>
+ 1aa:	ba 01       	movw	r22, r20
+ 1ac:	62 2b       	or	r22, r18
+ 1ae:	61 bb       	out	0x11, r22	; 17
+ 1b0:	08 95       	ret
+			}
+			else
+			{
+				CLR_BIT(DDRD,pin);
+ 1b2:	21 b3       	in	r18, 0x11	; 17
+ 1b4:	81 e0       	ldi	r24, 0x01	; 1
+ 1b6:	90 e0       	ldi	r25, 0x00	; 0
+ 1b8:	ac 01       	movw	r20, r24
+ 1ba:	02 c0       	rjmp	.+4      	; 0x1c0 <GPIO_SET_PIN_DIR+0x114>
+ 1bc:	44 0f       	add	r20, r20
+ 1be:	55 1f       	adc	r21, r21
+ 1c0:	6a 95       	dec	r22
+ 1c2:	e2 f7       	brpl	.-8      	; 0x1bc <GPIO_SET_PIN_DIR+0x110>
+ 1c4:	ba 01       	movw	r22, r20
+ 1c6:	60 95       	com	r22
+ 1c8:	62 23       	and	r22, r18
+ 1ca:	61 bb       	out	0x11, r22	; 17
+ 1cc:	08 95       	ret
+
+000001ce <GPIO_WRITE_PIN>:
+	}
+}	
+	
+void GPIO_WRITE_PIN(uint8 port,uint8 pin, uint8 val)
+{
+	switch(port)
+ 1ce:	84 34       	cpi	r24, 0x44	; 68
+ 1d0:	09 f4       	brne	.+2      	; 0x1d4 <GPIO_WRITE_PIN+0x6>
+ 1d2:	71 c0       	rjmp	.+226    	; 0x2b6 <GPIO_WRITE_PIN+0xe8>
+ 1d4:	85 34       	cpi	r24, 0x45	; 69
+ 1d6:	48 f4       	brcc	.+18     	; 0x1ea <GPIO_WRITE_PIN+0x1c>
+ 1d8:	82 34       	cpi	r24, 0x42	; 66
+ 1da:	99 f1       	breq	.+102    	; 0x242 <GPIO_WRITE_PIN+0x74>
+ 1dc:	83 34       	cpi	r24, 0x43	; 67
+ 1de:	08 f0       	brcs	.+2      	; 0x1e2 <GPIO_WRITE_PIN+0x14>
+ 1e0:	4d c0       	rjmp	.+154    	; 0x27c <GPIO_WRITE_PIN+0xae>
+ 1e2:	81 34       	cpi	r24, 0x41	; 65
+ 1e4:	09 f0       	breq	.+2      	; 0x1e8 <GPIO_WRITE_PIN+0x1a>
+ 1e6:	83 c0       	rjmp	.+262    	; 0x2ee <GPIO_WRITE_PIN+0x120>
+ 1e8:	0f c0       	rjmp	.+30     	; 0x208 <GPIO_WRITE_PIN+0x3a>
+ 1ea:	82 36       	cpi	r24, 0x62	; 98
+ 1ec:	51 f1       	breq	.+84     	; 0x242 <GPIO_WRITE_PIN+0x74>
+ 1ee:	83 36       	cpi	r24, 0x63	; 99
+ 1f0:	20 f4       	brcc	.+8      	; 0x1fa <GPIO_WRITE_PIN+0x2c>
+ 1f2:	81 36       	cpi	r24, 0x61	; 97
+ 1f4:	09 f0       	breq	.+2      	; 0x1f8 <GPIO_WRITE_PIN+0x2a>
+ 1f6:	7b c0       	rjmp	.+246    	; 0x2ee <GPIO_WRITE_PIN+0x120>
+ 1f8:	07 c0       	rjmp	.+14     	; 0x208 <GPIO_WRITE_PIN+0x3a>
+ 1fa:	83 36       	cpi	r24, 0x63	; 99
+ 1fc:	09 f4       	brne	.+2      	; 0x200 <GPIO_WRITE_PIN+0x32>
+ 1fe:	3e c0       	rjmp	.+124    	; 0x27c <GPIO_WRITE_PIN+0xae>
+ 200:	84 36       	cpi	r24, 0x64	; 100
+ 202:	09 f0       	breq	.+2      	; 0x206 <GPIO_WRITE_PIN+0x38>
+ 204:	74 c0       	rjmp	.+232    	; 0x2ee <GPIO_WRITE_PIN+0x120>
+ 206:	57 c0       	rjmp	.+174    	; 0x2b6 <GPIO_WRITE_PIN+0xe8>
+	{
+		case'A':
+		case'a':
+			if(GPIO_PIN_HIGH == val)
+ 208:	41 30       	cpi	r20, 0x01	; 1
+ 20a:	69 f4       	brne	.+26     	; 0x226 <GPIO_WRITE_PIN+0x58>
+			{
+				SET_BIT(PORTA, pin);
+ 20c:	2b b3       	in	r18, 0x1b	; 27
+ 20e:	81 e0       	ldi	r24, 0x01	; 1
+ 210:	90 e0       	ldi	r25, 0x00	; 0
+ 212:	ac 01       	movw	r20, r24
+ 214:	02 c0       	rjmp	.+4      	; 0x21a <GPIO_WRITE_PIN+0x4c>
+ 216:	44 0f       	add	r20, r20
+ 218:	55 1f       	adc	r21, r21
+ 21a:	6a 95       	dec	r22
+ 21c:	e2 f7       	brpl	.-8      	; 0x216 <GPIO_WRITE_PIN+0x48>
+ 21e:	ba 01       	movw	r22, r20
+ 220:	62 2b       	or	r22, r18
+ 222:	6b bb       	out	0x1b, r22	; 27
+ 224:	08 95       	ret
+			}
+			else
+			{
+				CLR_BIT(PORTA, pin);
+ 226:	2b b3       	in	r18, 0x1b	; 27
+ 228:	81 e0       	ldi	r24, 0x01	; 1
+ 22a:	90 e0       	ldi	r25, 0x00	; 0
+ 22c:	ac 01       	movw	r20, r24
+ 22e:	02 c0       	rjmp	.+4      	; 0x234 <GPIO_WRITE_PIN+0x66>
+ 230:	44 0f       	add	r20, r20
+ 232:	55 1f       	adc	r21, r21
+ 234:	6a 95       	dec	r22
+ 236:	e2 f7       	brpl	.-8      	; 0x230 <GPIO_WRITE_PIN+0x62>
+ 238:	ba 01       	movw	r22, r20
+ 23a:	60 95       	com	r22
+ 23c:	62 23       	and	r22, r18
+ 23e:	6b bb       	out	0x1b, r22	; 27
+ 240:	08 95       	ret
+			}
+			break;
+		
+		case'B':
+		case'b':
+			if(GPIO_PIN_HIGH == val)
+ 242:	41 30       	cpi	r20, 0x01	; 1
+ 244:	69 f4       	brne	.+26     	; 0x260 <GPIO_WRITE_PIN+0x92>
+			{
+				SET_BIT(PORTB, pin);
+ 246:	28 b3       	in	r18, 0x18	; 24
+ 248:	81 e0       	ldi	r24, 0x01	; 1
+ 24a:	90 e0       	ldi	r25, 0x00	; 0
+ 24c:	ac 01       	movw	r20, r24
+ 24e:	02 c0       	rjmp	.+4      	; 0x254 <GPIO_WRITE_PIN+0x86>
+ 250:	44 0f       	add	r20, r20
+ 252:	55 1f       	adc	r21, r21
+ 254:	6a 95       	dec	r22
+ 256:	e2 f7       	brpl	.-8      	; 0x250 <GPIO_WRITE_PIN+0x82>
+ 258:	ba 01       	movw	r22, r20
+ 25a:	62 2b       	or	r22, r18
+ 25c:	68 bb       	out	0x18, r22	; 24
+ 25e:	08 95       	ret
+			}
+			else
+			{
+				CLR_BIT(PORTB,pin);
+ 260:	28 b3       	in	r18, 0x18	; 24
+ 262:	81 e0       	ldi	r24, 0x01	; 1
+ 264:	90 e0       	ldi	r25, 0x00	; 0
+ 266:	ac 01       	movw	r20, r24
+ 268:	02 c0       	rjmp	.+4      	; 0x26e <GPIO_WRITE_PIN+0xa0>
+ 26a:	44 0f       	add	r20, r20
+ 26c:	55 1f       	adc	r21, r21
+ 26e:	6a 95       	dec	r22
+ 270:	e2 f7       	brpl	.-8      	; 0x26a <GPIO_WRITE_PIN+0x9c>
+ 272:	ba 01       	movw	r22, r20
+ 274:	60 95       	com	r22
+ 276:	62 23       	and	r22, r18
+ 278:	68 bb       	out	0x18, r22	; 24
+ 27a:	08 95       	ret
+			}
+			break;
+		
+		case'C':
+		case'c':
+			if(GPIO_PIN_HIGH == val)
+ 27c:	41 30       	cpi	r20, 0x01	; 1
+ 27e:	69 f4       	brne	.+26     	; 0x29a <GPIO_WRITE_PIN+0xcc>
+			{
+				SET_BIT(PORTC, pin);
+ 280:	25 b3       	in	r18, 0x15	; 21
+ 282:	81 e0       	ldi	r24, 0x01	; 1
+ 284:	90 e0       	ldi	r25, 0x00	; 0
+ 286:	ac 01       	movw	r20, r24
+ 288:	02 c0       	rjmp	.+4      	; 0x28e <GPIO_WRITE_PIN+0xc0>
+ 28a:	44 0f       	add	r20, r20
+ 28c:	55 1f       	adc	r21, r21
+ 28e:	6a 95       	dec	r22
+ 290:	e2 f7       	brpl	.-8      	; 0x28a <GPIO_WRITE_PIN+0xbc>
+ 292:	ba 01       	movw	r22, r20
+ 294:	62 2b       	or	r22, r18
+ 296:	65 bb       	out	0x15, r22	; 21
+ 298:	08 95       	ret
+			}
+			else
+			{
+				CLR_BIT(PORTC,pin);
+ 29a:	25 b3       	in	r18, 0x15	; 21
+ 29c:	81 e0       	ldi	r24, 0x01	; 1
+ 29e:	90 e0       	ldi	r25, 0x00	; 0
+ 2a0:	ac 01       	movw	r20, r24
+ 2a2:	02 c0       	rjmp	.+4      	; 0x2a8 <GPIO_WRITE_PIN+0xda>
+ 2a4:	44 0f       	add	r20, r20
+ 2a6:	55 1f       	adc	r21, r21
+ 2a8:	6a 95       	dec	r22
+ 2aa:	e2 f7       	brpl	.-8      	; 0x2a4 <GPIO_WRITE_PIN+0xd6>
+ 2ac:	ba 01       	movw	r22, r20
+ 2ae:	60 95       	com	r22
+ 2b0:	62 23       	and	r22, r18
+ 2b2:	65 bb       	out	0x15, r22	; 21
+ 2b4:	08 95       	ret
+			}
+			break;
+		
+		case'D':
+		case'd':
+			if(GPIO_PIN_HIGH == val)
+ 2b6:	41 30       	cpi	r20, 0x01	; 1
+ 2b8:	69 f4       	brne	.+26     	; 0x2d4 <GPIO_WRITE_PIN+0x106>
+			{
+				SET_BIT(PORTD, pin);
+ 2ba:	22 b3       	in	r18, 0x12	; 18
+ 2bc:	81 e0       	ldi	r24, 0x01	; 1
+ 2be:	90 e0       	ldi	r25, 0x00	; 0
+ 2c0:	ac 01       	movw	r20, r24
+ 2c2:	02 c0       	rjmp	.+4      	; 0x2c8 <GPIO_WRITE_PIN+0xfa>
+ 2c4:	44 0f       	add	r20, r20
+ 2c6:	55 1f       	adc	r21, r21
+ 2c8:	6a 95       	dec	r22
+ 2ca:	e2 f7       	brpl	.-8      	; 0x2c4 <GPIO_WRITE_PIN+0xf6>
+ 2cc:	ba 01       	movw	r22, r20
+ 2ce:	62 2b       	or	r22, r18
+ 2d0:	62 bb       	out	0x12, r22	; 18
+ 2d2:	08 95       	ret
+			}
+			else
+			{
+			    CLR_BIT(PORTD,pin);
+ 2d4:	22 b3       	in	r18, 0x12	; 18
+ 2d6:	81 e0       	ldi	r24, 0x01	; 1
+ 2d8:	90 e0       	ldi	r25, 0x00	; 0
+ 2da:	ac 01       	movw	r20, r24
+ 2dc:	02 c0       	rjmp	.+4      	; 0x2e2 <GPIO_WRITE_PIN+0x114>
+ 2de:	44 0f       	add	r20, r20
+ 2e0:	55 1f       	adc	r21, r21
+ 2e2:	6a 95       	dec	r22
+ 2e4:	e2 f7       	brpl	.-8      	; 0x2de <GPIO_WRITE_PIN+0x110>
+ 2e6:	ba 01       	movw	r22, r20
+ 2e8:	60 95       	com	r22
+ 2ea:	62 23       	and	r22, r18
+ 2ec:	62 bb       	out	0x12, r22	; 18
+ 2ee:	08 95       	ret
+
+000002f0 <GPIO_TOGGLE_PIN>:
+	}	
+}
+
+void GPIO_TOGGLE_PIN(uint8 port, uint8 pin)
+{
+	switch(port)
+ 2f0:	84 34       	cpi	r24, 0x44	; 68
+ 2f2:	09 f4       	brne	.+2      	; 0x2f6 <GPIO_TOGGLE_PIN+0x6>
+ 2f4:	3d c0       	rjmp	.+122    	; 0x370 <GPIO_TOGGLE_PIN+0x80>
+ 2f6:	85 34       	cpi	r24, 0x45	; 69
+ 2f8:	40 f4       	brcc	.+16     	; 0x30a <GPIO_TOGGLE_PIN+0x1a>
+ 2fa:	82 34       	cpi	r24, 0x42	; 66
+ 2fc:	f9 f0       	breq	.+62     	; 0x33c <GPIO_TOGGLE_PIN+0x4c>
+ 2fe:	83 34       	cpi	r24, 0x43	; 67
+ 300:	50 f5       	brcc	.+84     	; 0x356 <GPIO_TOGGLE_PIN+0x66>
+ 302:	81 34       	cpi	r24, 0x41	; 65
+ 304:	09 f0       	breq	.+2      	; 0x308 <GPIO_TOGGLE_PIN+0x18>
+ 306:	40 c0       	rjmp	.+128    	; 0x388 <GPIO_TOGGLE_PIN+0x98>
+ 308:	0c c0       	rjmp	.+24     	; 0x322 <GPIO_TOGGLE_PIN+0x32>
+ 30a:	82 36       	cpi	r24, 0x62	; 98
+ 30c:	b9 f0       	breq	.+46     	; 0x33c <GPIO_TOGGLE_PIN+0x4c>
+ 30e:	83 36       	cpi	r24, 0x63	; 99
+ 310:	18 f4       	brcc	.+6      	; 0x318 <GPIO_TOGGLE_PIN+0x28>
+ 312:	81 36       	cpi	r24, 0x61	; 97
+ 314:	c9 f5       	brne	.+114    	; 0x388 <GPIO_TOGGLE_PIN+0x98>
+ 316:	05 c0       	rjmp	.+10     	; 0x322 <GPIO_TOGGLE_PIN+0x32>
+ 318:	83 36       	cpi	r24, 0x63	; 99
+ 31a:	e9 f0       	breq	.+58     	; 0x356 <GPIO_TOGGLE_PIN+0x66>
+ 31c:	84 36       	cpi	r24, 0x64	; 100
+ 31e:	a1 f5       	brne	.+104    	; 0x388 <GPIO_TOGGLE_PIN+0x98>
+ 320:	27 c0       	rjmp	.+78     	; 0x370 <GPIO_TOGGLE_PIN+0x80>
+	{
+		case 'A':
+		case 'a':
+			TOG_BIT(PORTA, pin);
+ 322:	2b b3       	in	r18, 0x1b	; 27
+ 324:	81 e0       	ldi	r24, 0x01	; 1
+ 326:	90 e0       	ldi	r25, 0x00	; 0
+ 328:	ac 01       	movw	r20, r24
+ 32a:	02 c0       	rjmp	.+4      	; 0x330 <GPIO_TOGGLE_PIN+0x40>
+ 32c:	44 0f       	add	r20, r20
+ 32e:	55 1f       	adc	r21, r21
+ 330:	6a 95       	dec	r22
+ 332:	e2 f7       	brpl	.-8      	; 0x32c <GPIO_TOGGLE_PIN+0x3c>
+ 334:	ba 01       	movw	r22, r20
+ 336:	62 27       	eor	r22, r18
+ 338:	6b bb       	out	0x1b, r22	; 27
+			break;
+ 33a:	08 95       	ret
+			
+		case 'B':
+		case 'b':
+			TOG_BIT(PORTB, pin);
+ 33c:	28 b3       	in	r18, 0x18	; 24
+ 33e:	81 e0       	ldi	r24, 0x01	; 1
+ 340:	90 e0       	ldi	r25, 0x00	; 0
+ 342:	ac 01       	movw	r20, r24
+ 344:	02 c0       	rjmp	.+4      	; 0x34a <GPIO_TOGGLE_PIN+0x5a>
+ 346:	44 0f       	add	r20, r20
+ 348:	55 1f       	adc	r21, r21
+ 34a:	6a 95       	dec	r22
+ 34c:	e2 f7       	brpl	.-8      	; 0x346 <GPIO_TOGGLE_PIN+0x56>
+ 34e:	ba 01       	movw	r22, r20
+ 350:	62 27       	eor	r22, r18
+ 352:	68 bb       	out	0x18, r22	; 24
+			break;
+ 354:	08 95       	ret
+		case 'C':
+		case 'c':
+			TOG_BIT(PORTC,pin);
+ 356:	25 b3       	in	r18, 0x15	; 21
+ 358:	81 e0       	ldi	r24, 0x01	; 1
+ 35a:	90 e0       	ldi	r25, 0x00	; 0
+ 35c:	ac 01       	movw	r20, r24
+ 35e:	02 c0       	rjmp	.+4      	; 0x364 <GPIO_TOGGLE_PIN+0x74>
+ 360:	44 0f       	add	r20, r20
+ 362:	55 1f       	adc	r21, r21
+ 364:	6a 95       	dec	r22
+ 366:	e2 f7       	brpl	.-8      	; 0x360 <GPIO_TOGGLE_PIN+0x70>
+ 368:	ba 01       	movw	r22, r20
+ 36a:	62 27       	eor	r22, r18
+ 36c:	65 bb       	out	0x15, r22	; 21
+			break;
+ 36e:	08 95       	ret
+		case 'D':
+		case 'd':
+			TOG_BIT(PORTD, pin);
+ 370:	22 b3       	in	r18, 0x12	; 18
+ 372:	81 e0       	ldi	r24, 0x01	; 1
+ 374:	90 e0       	ldi	r25, 0x00	; 0
+ 376:	ac 01       	movw	r20, r24
+ 378:	02 c0       	rjmp	.+4      	; 0x37e <GPIO_TOGGLE_PIN+0x8e>
+ 37a:	44 0f       	add	r20, r20
+ 37c:	55 1f       	adc	r21, r21
+ 37e:	6a 95       	dec	r22
+ 380:	e2 f7       	brpl	.-8      	; 0x37a <GPIO_TOGGLE_PIN+0x8a>
+ 382:	ba 01       	movw	r22, r20
+ 384:	62 27       	eor	r22, r18
+ 386:	62 bb       	out	0x12, r22	; 18
+ 388:	08 95       	ret
+
+0000038a <GPIO_READ_PIN>:
+}
+
+uint8 GPIO_READ_PIN(uint8 port, uint8 pin)
+{
+	uint8 ret_val = 0X00;
+	switch(port)
+ 38a:	84 34       	cpi	r24, 0x44	; 68
+ 38c:	09 f4       	brne	.+2      	; 0x390 <GPIO_READ_PIN+0x6>
+ 38e:	4e c0       	rjmp	.+156    	; 0x42c <GPIO_READ_PIN+0xa2>
+ 390:	85 34       	cpi	r24, 0x45	; 69
+ 392:	40 f4       	brcc	.+16     	; 0x3a4 <GPIO_READ_PIN+0x1a>
+ 394:	82 34       	cpi	r24, 0x42	; 66
+ 396:	31 f1       	breq	.+76     	; 0x3e4 <GPIO_READ_PIN+0x5a>
+ 398:	83 34       	cpi	r24, 0x43	; 67
+ 39a:	b0 f5       	brcc	.+108    	; 0x408 <GPIO_READ_PIN+0x7e>
+ 39c:	81 34       	cpi	r24, 0x41	; 65
+ 39e:	09 f0       	breq	.+2      	; 0x3a2 <GPIO_READ_PIN+0x18>
+ 3a0:	57 c0       	rjmp	.+174    	; 0x450 <GPIO_READ_PIN+0xc6>
+ 3a2:	0e c0       	rjmp	.+28     	; 0x3c0 <GPIO_READ_PIN+0x36>
+ 3a4:	82 36       	cpi	r24, 0x62	; 98
+ 3a6:	f1 f0       	breq	.+60     	; 0x3e4 <GPIO_READ_PIN+0x5a>
+ 3a8:	83 36       	cpi	r24, 0x63	; 99
+ 3aa:	20 f4       	brcc	.+8      	; 0x3b4 <GPIO_READ_PIN+0x2a>
+ 3ac:	81 36       	cpi	r24, 0x61	; 97
+ 3ae:	09 f0       	breq	.+2      	; 0x3b2 <GPIO_READ_PIN+0x28>
+ 3b0:	4f c0       	rjmp	.+158    	; 0x450 <GPIO_READ_PIN+0xc6>
+ 3b2:	06 c0       	rjmp	.+12     	; 0x3c0 <GPIO_READ_PIN+0x36>
+ 3b4:	83 36       	cpi	r24, 0x63	; 99
+ 3b6:	41 f1       	breq	.+80     	; 0x408 <GPIO_READ_PIN+0x7e>
+ 3b8:	84 36       	cpi	r24, 0x64	; 100
+ 3ba:	09 f0       	breq	.+2      	; 0x3be <GPIO_READ_PIN+0x34>
+ 3bc:	49 c0       	rjmp	.+146    	; 0x450 <GPIO_READ_PIN+0xc6>
+ 3be:	36 c0       	rjmp	.+108    	; 0x42c <GPIO_READ_PIN+0xa2>
+	{
+		case 'A': 
+		case 'a':
+			ret_val= READ_BIT(PINA, pin);
+ 3c0:	29 b3       	in	r18, 0x19	; 25
+ 3c2:	81 e0       	ldi	r24, 0x01	; 1
+ 3c4:	90 e0       	ldi	r25, 0x00	; 0
+ 3c6:	06 2e       	mov	r0, r22
+ 3c8:	02 c0       	rjmp	.+4      	; 0x3ce <GPIO_READ_PIN+0x44>
+ 3ca:	88 0f       	add	r24, r24
+ 3cc:	99 1f       	adc	r25, r25
+ 3ce:	0a 94       	dec	r0
+ 3d0:	e2 f7       	brpl	.-8      	; 0x3ca <GPIO_READ_PIN+0x40>
+ 3d2:	30 e0       	ldi	r19, 0x00	; 0
+ 3d4:	82 23       	and	r24, r18
+ 3d6:	93 23       	and	r25, r19
+ 3d8:	02 c0       	rjmp	.+4      	; 0x3de <GPIO_READ_PIN+0x54>
+ 3da:	95 95       	asr	r25
+ 3dc:	87 95       	ror	r24
+ 3de:	6a 95       	dec	r22
+ 3e0:	e2 f7       	brpl	.-8      	; 0x3da <GPIO_READ_PIN+0x50>
+			break;
+ 3e2:	08 95       	ret
+		
+		case 'B':
+		case 'b':
+			ret_val= READ_BIT(PINB, pin);
+ 3e4:	26 b3       	in	r18, 0x16	; 22
+ 3e6:	81 e0       	ldi	r24, 0x01	; 1
+ 3e8:	90 e0       	ldi	r25, 0x00	; 0
+ 3ea:	06 2e       	mov	r0, r22
+ 3ec:	02 c0       	rjmp	.+4      	; 0x3f2 <GPIO_READ_PIN+0x68>
+ 3ee:	88 0f       	add	r24, r24
+ 3f0:	99 1f       	adc	r25, r25
+ 3f2:	0a 94       	dec	r0
+ 3f4:	e2 f7       	brpl	.-8      	; 0x3ee <GPIO_READ_PIN+0x64>
+ 3f6:	30 e0       	ldi	r19, 0x00	; 0
+ 3f8:	82 23       	and	r24, r18
+ 3fa:	93 23       	and	r25, r19
+ 3fc:	02 c0       	rjmp	.+4      	; 0x402 <GPIO_READ_PIN+0x78>
+ 3fe:	95 95       	asr	r25
+ 400:	87 95       	ror	r24
+ 402:	6a 95       	dec	r22
+ 404:	e2 f7       	brpl	.-8      	; 0x3fe <GPIO_READ_PIN+0x74>
+			break;
+ 406:	08 95       	ret
+		case 'C':
+		case 'c':
+			ret_val= READ_BIT(PINC, pin);
+ 408:	23 b3       	in	r18, 0x13	; 19
+ 40a:	81 e0       	ldi	r24, 0x01	; 1
+ 40c:	90 e0       	ldi	r25, 0x00	; 0
+ 40e:	06 2e       	mov	r0, r22
+ 410:	02 c0       	rjmp	.+4      	; 0x416 <GPIO_READ_PIN+0x8c>
+ 412:	88 0f       	add	r24, r24
+ 414:	99 1f       	adc	r25, r25
+ 416:	0a 94       	dec	r0
+ 418:	e2 f7       	brpl	.-8      	; 0x412 <GPIO_READ_PIN+0x88>
+ 41a:	30 e0       	ldi	r19, 0x00	; 0
+ 41c:	82 23       	and	r24, r18
+ 41e:	93 23       	and	r25, r19
+ 420:	02 c0       	rjmp	.+4      	; 0x426 <GPIO_READ_PIN+0x9c>
+ 422:	95 95       	asr	r25
+ 424:	87 95       	ror	r24
+ 426:	6a 95       	dec	r22
+ 428:	e2 f7       	brpl	.-8      	; 0x422 <GPIO_READ_PIN+0x98>
+			break;
+ 42a:	08 95       	ret
+		
+		case 'D':
+		case 'd':
+			ret_val= READ_BIT(PIND, pin);
+ 42c:	20 b3       	in	r18, 0x10	; 16
+ 42e:	81 e0       	ldi	r24, 0x01	; 1
+ 430:	90 e0       	ldi	r25, 0x00	; 0
+ 432:	06 2e       	mov	r0, r22
+ 434:	02 c0       	rjmp	.+4      	; 0x43a <GPIO_READ_PIN+0xb0>
+ 436:	88 0f       	add	r24, r24
+ 438:	99 1f       	adc	r25, r25
+ 43a:	0a 94       	dec	r0
+ 43c:	e2 f7       	brpl	.-8      	; 0x436 <GPIO_READ_PIN+0xac>
+ 43e:	30 e0       	ldi	r19, 0x00	; 0
+ 440:	82 23       	and	r24, r18
+ 442:	93 23       	and	r25, r19
+ 444:	02 c0       	rjmp	.+4      	; 0x44a <GPIO_READ_PIN+0xc0>
+ 446:	95 95       	asr	r25
+ 448:	87 95       	ror	r24
+ 44a:	6a 95       	dec	r22
+ 44c:	e2 f7       	brpl	.-8      	; 0x446 <GPIO_READ_PIN+0xbc>
+			break;
+ 44e:	08 95       	ret
+	}
+}
+
+uint8 GPIO_READ_PIN(uint8 port, uint8 pin)
+{
+	uint8 ret_val = 0X00;
+ 450:	80 e0       	ldi	r24, 0x00	; 0
+		case 'd':
+			ret_val= READ_BIT(PIND, pin);
+			break;
+	}
+	return ret_val;
+}
+ 452:	08 95       	ret
+
+00000454 <GPIO_SET_PORT_DIR>:
+
+void GPIO_SET_PORT_DIR(uint8 port, uint8 dir)
+{
+	switch(port)
+ 454:	84 34       	cpi	r24, 0x44	; 68
+ 456:	d9 f0       	breq	.+54     	; 0x48e <GPIO_SET_PORT_DIR+0x3a>
+ 458:	85 34       	cpi	r24, 0x45	; 69
+ 45a:	38 f4       	brcc	.+14     	; 0x46a <GPIO_SET_PORT_DIR+0x16>
+ 45c:	82 34       	cpi	r24, 0x42	; 66
+ 45e:	99 f0       	breq	.+38     	; 0x486 <GPIO_SET_PORT_DIR+0x32>
+ 460:	83 34       	cpi	r24, 0x43	; 67
+ 462:	98 f4       	brcc	.+38     	; 0x48a <GPIO_SET_PORT_DIR+0x36>
+ 464:	81 34       	cpi	r24, 0x41	; 65
+ 466:	a1 f4       	brne	.+40     	; 0x490 <GPIO_SET_PORT_DIR+0x3c>
+ 468:	0c c0       	rjmp	.+24     	; 0x482 <GPIO_SET_PORT_DIR+0x2e>
+ 46a:	82 36       	cpi	r24, 0x62	; 98
+ 46c:	61 f0       	breq	.+24     	; 0x486 <GPIO_SET_PORT_DIR+0x32>
+ 46e:	83 36       	cpi	r24, 0x63	; 99
+ 470:	18 f4       	brcc	.+6      	; 0x478 <GPIO_SET_PORT_DIR+0x24>
+ 472:	81 36       	cpi	r24, 0x61	; 97
+ 474:	69 f4       	brne	.+26     	; 0x490 <GPIO_SET_PORT_DIR+0x3c>
+ 476:	05 c0       	rjmp	.+10     	; 0x482 <GPIO_SET_PORT_DIR+0x2e>
+ 478:	83 36       	cpi	r24, 0x63	; 99
+ 47a:	39 f0       	breq	.+14     	; 0x48a <GPIO_SET_PORT_DIR+0x36>
+ 47c:	84 36       	cpi	r24, 0x64	; 100
+ 47e:	41 f4       	brne	.+16     	; 0x490 <GPIO_SET_PORT_DIR+0x3c>
+ 480:	06 c0       	rjmp	.+12     	; 0x48e <GPIO_SET_PORT_DIR+0x3a>
+	{
+		case 'A':
+		case 'a':
+			DDRA= dir;
+ 482:	6a bb       	out	0x1a, r22	; 26
+			break;
+ 484:	08 95       	ret
+		
+		case 'B':
+		case 'b':
+			DDRB= dir;
+ 486:	67 bb       	out	0x17, r22	; 23
+			break;
+ 488:	08 95       	ret
+		case 'C':
+		case 'c':
+			DDRC = dir;
+ 48a:	64 bb       	out	0x14, r22	; 20
+			break;
+ 48c:	08 95       	ret
+		case 'D':
+		case 'd':
+			DDRD = dir;
+ 48e:	61 bb       	out	0x11, r22	; 17
+ 490:	08 95       	ret
+
+00000492 <GPIO_WRITE_PORT>:
+	}
+}
+
+void GPIO_WRITE_PORT(uint8 port, uint8 val)
+{
+	switch(port)
+ 492:	84 34       	cpi	r24, 0x44	; 68
+ 494:	d9 f0       	breq	.+54     	; 0x4cc <GPIO_WRITE_PORT+0x3a>
+ 496:	85 34       	cpi	r24, 0x45	; 69
+ 498:	38 f4       	brcc	.+14     	; 0x4a8 <GPIO_WRITE_PORT+0x16>
+ 49a:	82 34       	cpi	r24, 0x42	; 66
+ 49c:	99 f0       	breq	.+38     	; 0x4c4 <GPIO_WRITE_PORT+0x32>
+ 49e:	83 34       	cpi	r24, 0x43	; 67
+ 4a0:	98 f4       	brcc	.+38     	; 0x4c8 <GPIO_WRITE_PORT+0x36>
+ 4a2:	81 34       	cpi	r24, 0x41	; 65
+ 4a4:	a1 f4       	brne	.+40     	; 0x4ce <GPIO_WRITE_PORT+0x3c>
+ 4a6:	0c c0       	rjmp	.+24     	; 0x4c0 <GPIO_WRITE_PORT+0x2e>
+ 4a8:	82 36       	cpi	r24, 0x62	; 98
+ 4aa:	61 f0       	breq	.+24     	; 0x4c4 <GPIO_WRITE_PORT+0x32>
+ 4ac:	83 36       	cpi	r24, 0x63	; 99
+ 4ae:	18 f4       	brcc	.+6      	; 0x4b6 <GPIO_WRITE_PORT+0x24>
+ 4b0:	81 36       	cpi	r24, 0x61	; 97
+ 4b2:	69 f4       	brne	.+26     	; 0x4ce <GPIO_WRITE_PORT+0x3c>
+ 4b4:	05 c0       	rjmp	.+10     	; 0x4c0 <GPIO_WRITE_PORT+0x2e>
+ 4b6:	83 36       	cpi	r24, 0x63	; 99
+ 4b8:	39 f0       	breq	.+14     	; 0x4c8 <GPIO_WRITE_PORT+0x36>
+ 4ba:	84 36       	cpi	r24, 0x64	; 100
+ 4bc:	41 f4       	brne	.+16     	; 0x4ce <GPIO_WRITE_PORT+0x3c>
+ 4be:	06 c0       	rjmp	.+12     	; 0x4cc <GPIO_WRITE_PORT+0x3a>
+	{
+		case 'A':
+		case 'a':
+			PORTA = val;
+ 4c0:	6b bb       	out	0x1b, r22	; 27
+			break;
+ 4c2:	08 95       	ret
+		
+		case 'B':
+		case 'b':
+			PORTB =  val;
+ 4c4:	68 bb       	out	0x18, r22	; 24
+			break;
+ 4c6:	08 95       	ret
+		
+		case 'C':
+		case 'c':
+			PORTC = val;
+ 4c8:	65 bb       	out	0x15, r22	; 21
+			break;
+ 4ca:	08 95       	ret
+		
+		case 'D':
+		case 'd':
+			PORTD = val;
+ 4cc:	62 bb       	out	0x12, r22	; 18
+ 4ce:	08 95       	ret
+
+000004d0 <DIO_TOGGLE_PORT>:
+	}
+}
+
+void DIO_TOGGLE_PORT(uint8 port)
+{
+	switch(port)
+ 4d0:	84 34       	cpi	r24, 0x44	; 68
+ 4d2:	09 f1       	breq	.+66     	; 0x516 <DIO_TOGGLE_PORT+0x46>
+ 4d4:	85 34       	cpi	r24, 0x45	; 69
+ 4d6:	38 f4       	brcc	.+14     	; 0x4e6 <DIO_TOGGLE_PORT+0x16>
+ 4d8:	82 34       	cpi	r24, 0x42	; 66
+ 4da:	a9 f0       	breq	.+42     	; 0x506 <DIO_TOGGLE_PORT+0x36>
+ 4dc:	83 34       	cpi	r24, 0x43	; 67
+ 4de:	b8 f4       	brcc	.+46     	; 0x50e <DIO_TOGGLE_PORT+0x3e>
+ 4e0:	81 34       	cpi	r24, 0x41	; 65
+ 4e2:	e1 f4       	brne	.+56     	; 0x51c <DIO_TOGGLE_PORT+0x4c>
+ 4e4:	0c c0       	rjmp	.+24     	; 0x4fe <DIO_TOGGLE_PORT+0x2e>
+ 4e6:	82 36       	cpi	r24, 0x62	; 98
+ 4e8:	71 f0       	breq	.+28     	; 0x506 <DIO_TOGGLE_PORT+0x36>
+ 4ea:	83 36       	cpi	r24, 0x63	; 99
+ 4ec:	18 f4       	brcc	.+6      	; 0x4f4 <DIO_TOGGLE_PORT+0x24>
+ 4ee:	81 36       	cpi	r24, 0x61	; 97
+ 4f0:	a9 f4       	brne	.+42     	; 0x51c <DIO_TOGGLE_PORT+0x4c>
+ 4f2:	05 c0       	rjmp	.+10     	; 0x4fe <DIO_TOGGLE_PORT+0x2e>
+ 4f4:	83 36       	cpi	r24, 0x63	; 99
+ 4f6:	59 f0       	breq	.+22     	; 0x50e <DIO_TOGGLE_PORT+0x3e>
+ 4f8:	84 36       	cpi	r24, 0x64	; 100
+ 4fa:	81 f4       	brne	.+32     	; 0x51c <DIO_TOGGLE_PORT+0x4c>
+ 4fc:	0c c0       	rjmp	.+24     	; 0x516 <DIO_TOGGLE_PORT+0x46>
+	{
+		case 'A':
+		case 'a':
+		TOG_PORT(PORTA);
+ 4fe:	8b b3       	in	r24, 0x1b	; 27
+ 500:	80 95       	com	r24
+ 502:	8b bb       	out	0x1b, r24	; 27
+		break;
+ 504:	08 95       	ret
+
+		case 'B':
+		case 'b':
+		TOG_PORT(PORTB);
+ 506:	88 b3       	in	r24, 0x18	; 24
+ 508:	80 95       	com	r24
+ 50a:	88 bb       	out	0x18, r24	; 24
+		break;
+ 50c:	08 95       	ret
+		
+		case 'C':
+		case 'c':
+		TOG_PORT(PORTC);
+ 50e:	85 b3       	in	r24, 0x15	; 21
+ 510:	80 95       	com	r24
+ 512:	85 bb       	out	0x15, r24	; 21
+		break;
+ 514:	08 95       	ret
+		
+		case 'D':
+		case 'd':
+		TOG_PORT(PORTD);
+ 516:	82 b3       	in	r24, 0x12	; 18
+ 518:	80 95       	com	r24
+ 51a:	82 bb       	out	0x12, r24	; 18
+ 51c:	08 95       	ret
+
+0000051e <GPIO_READ_PORT>:
+}
+
+uint8 GPIO_READ_PORT(uint8 port)
+{
+	uint8 reg_status= 0X00;
+	switch(port)
+ 51e:	84 34       	cpi	r24, 0x44	; 68
+ 520:	d9 f0       	breq	.+54     	; 0x558 <GPIO_READ_PORT+0x3a>
+ 522:	85 34       	cpi	r24, 0x45	; 69
+ 524:	38 f4       	brcc	.+14     	; 0x534 <GPIO_READ_PORT+0x16>
+ 526:	82 34       	cpi	r24, 0x42	; 66
+ 528:	99 f0       	breq	.+38     	; 0x550 <GPIO_READ_PORT+0x32>
+ 52a:	83 34       	cpi	r24, 0x43	; 67
+ 52c:	98 f4       	brcc	.+38     	; 0x554 <GPIO_READ_PORT+0x36>
+ 52e:	81 34       	cpi	r24, 0x41	; 65
+ 530:	a9 f4       	brne	.+42     	; 0x55c <GPIO_READ_PORT+0x3e>
+ 532:	0c c0       	rjmp	.+24     	; 0x54c <GPIO_READ_PORT+0x2e>
+ 534:	82 36       	cpi	r24, 0x62	; 98
+ 536:	61 f0       	breq	.+24     	; 0x550 <GPIO_READ_PORT+0x32>
+ 538:	83 36       	cpi	r24, 0x63	; 99
+ 53a:	18 f4       	brcc	.+6      	; 0x542 <GPIO_READ_PORT+0x24>
+ 53c:	81 36       	cpi	r24, 0x61	; 97
+ 53e:	71 f4       	brne	.+28     	; 0x55c <GPIO_READ_PORT+0x3e>
+ 540:	05 c0       	rjmp	.+10     	; 0x54c <GPIO_READ_PORT+0x2e>
+ 542:	83 36       	cpi	r24, 0x63	; 99
+ 544:	39 f0       	breq	.+14     	; 0x554 <GPIO_READ_PORT+0x36>
+ 546:	84 36       	cpi	r24, 0x64	; 100
+ 548:	49 f4       	brne	.+18     	; 0x55c <GPIO_READ_PORT+0x3e>
+ 54a:	06 c0       	rjmp	.+12     	; 0x558 <GPIO_READ_PORT+0x3a>
+	{
+		case 'A':
+		case 'a':
+			reg_status= PINA;
+ 54c:	89 b3       	in	r24, 0x19	; 25
+			break;
+ 54e:	08 95       	ret
+		
+		case 'B':
+		case 'b':
+			reg_status= PINB;
+ 550:	86 b3       	in	r24, 0x16	; 22
+			break;
+ 552:	08 95       	ret
+		
+		case 'C':
+		case 'c':
+			reg_status= PINC;
+ 554:	83 b3       	in	r24, 0x13	; 19
+			break;
+ 556:	08 95       	ret
+		
+		case 'D':
+		case 'd':
+		reg_status= PIND;
+ 558:	80 b3       	in	r24, 0x10	; 16
+		break;		
+ 55a:	08 95       	ret
+	}
+}
+
+uint8 GPIO_READ_PORT(uint8 port)
+{
+	uint8 reg_status= 0X00;
+ 55c:	80 e0       	ldi	r24, 0x00	; 0
+		case 'd':
+		reg_status= PIND;
+		break;		
+	}
+	return reg_status;
+}
+ 55e:	08 95       	ret
+
+00000560 <GPIO_INTERNAL_PULLUP>:
+
+void GPIO_INTERNAL_PULLUP(uint8 port, uint8 pin, uint8 connect_pp)
+{
+	switch(port)
+ 560:	84 34       	cpi	r24, 0x44	; 68
+ 562:	09 f4       	brne	.+2      	; 0x566 <GPIO_INTERNAL_PULLUP+0x6>
+ 564:	71 c0       	rjmp	.+226    	; 0x648 <GPIO_INTERNAL_PULLUP+0xe8>
+ 566:	85 34       	cpi	r24, 0x45	; 69
+ 568:	48 f4       	brcc	.+18     	; 0x57c <GPIO_INTERNAL_PULLUP+0x1c>
+ 56a:	82 34       	cpi	r24, 0x42	; 66
+ 56c:	99 f1       	breq	.+102    	; 0x5d4 <GPIO_INTERNAL_PULLUP+0x74>
+ 56e:	83 34       	cpi	r24, 0x43	; 67
+ 570:	08 f0       	brcs	.+2      	; 0x574 <GPIO_INTERNAL_PULLUP+0x14>
+ 572:	4d c0       	rjmp	.+154    	; 0x60e <GPIO_INTERNAL_PULLUP+0xae>
+ 574:	81 34       	cpi	r24, 0x41	; 65
+ 576:	09 f0       	breq	.+2      	; 0x57a <GPIO_INTERNAL_PULLUP+0x1a>
+ 578:	83 c0       	rjmp	.+262    	; 0x680 <GPIO_INTERNAL_PULLUP+0x120>
+ 57a:	0f c0       	rjmp	.+30     	; 0x59a <GPIO_INTERNAL_PULLUP+0x3a>
+ 57c:	82 36       	cpi	r24, 0x62	; 98
+ 57e:	51 f1       	breq	.+84     	; 0x5d4 <GPIO_INTERNAL_PULLUP+0x74>
+ 580:	83 36       	cpi	r24, 0x63	; 99
+ 582:	20 f4       	brcc	.+8      	; 0x58c <GPIO_INTERNAL_PULLUP+0x2c>
+ 584:	81 36       	cpi	r24, 0x61	; 97
+ 586:	09 f0       	breq	.+2      	; 0x58a <GPIO_INTERNAL_PULLUP+0x2a>
+ 588:	7b c0       	rjmp	.+246    	; 0x680 <GPIO_INTERNAL_PULLUP+0x120>
+ 58a:	07 c0       	rjmp	.+14     	; 0x59a <GPIO_INTERNAL_PULLUP+0x3a>
+ 58c:	83 36       	cpi	r24, 0x63	; 99
+ 58e:	09 f4       	brne	.+2      	; 0x592 <GPIO_INTERNAL_PULLUP+0x32>
+ 590:	3e c0       	rjmp	.+124    	; 0x60e <GPIO_INTERNAL_PULLUP+0xae>
+ 592:	84 36       	cpi	r24, 0x64	; 100
+ 594:	09 f0       	breq	.+2      	; 0x598 <GPIO_INTERNAL_PULLUP+0x38>
+ 596:	74 c0       	rjmp	.+232    	; 0x680 <GPIO_INTERNAL_PULLUP+0x120>
+ 598:	57 c0       	rjmp	.+174    	; 0x648 <GPIO_INTERNAL_PULLUP+0xe8>
+	{
+		case 'A':
+		case 'a':
+		if(1== connect_pp)
+ 59a:	41 30       	cpi	r20, 0x01	; 1
+ 59c:	69 f4       	brne	.+26     	; 0x5b8 <GPIO_INTERNAL_PULLUP+0x58>
+		{
+			SET_BIT(PORTA,pin);
+ 59e:	2b b3       	in	r18, 0x1b	; 27
+ 5a0:	81 e0       	ldi	r24, 0x01	; 1
+ 5a2:	90 e0       	ldi	r25, 0x00	; 0
+ 5a4:	ac 01       	movw	r20, r24
+ 5a6:	02 c0       	rjmp	.+4      	; 0x5ac <GPIO_INTERNAL_PULLUP+0x4c>
+ 5a8:	44 0f       	add	r20, r20
+ 5aa:	55 1f       	adc	r21, r21
+ 5ac:	6a 95       	dec	r22
+ 5ae:	e2 f7       	brpl	.-8      	; 0x5a8 <GPIO_INTERNAL_PULLUP+0x48>
+ 5b0:	ba 01       	movw	r22, r20
+ 5b2:	62 2b       	or	r22, r18
+ 5b4:	6b bb       	out	0x1b, r22	; 27
+ 5b6:	08 95       	ret
+		}
+		else
+		{
+			CLR_BIT(PORTA, pin);
+ 5b8:	2b b3       	in	r18, 0x1b	; 27
+ 5ba:	81 e0       	ldi	r24, 0x01	; 1
+ 5bc:	90 e0       	ldi	r25, 0x00	; 0
+ 5be:	ac 01       	movw	r20, r24
+ 5c0:	02 c0       	rjmp	.+4      	; 0x5c6 <GPIO_INTERNAL_PULLUP+0x66>
+ 5c2:	44 0f       	add	r20, r20
+ 5c4:	55 1f       	adc	r21, r21
+ 5c6:	6a 95       	dec	r22
+ 5c8:	e2 f7       	brpl	.-8      	; 0x5c2 <GPIO_INTERNAL_PULLUP+0x62>
+ 5ca:	ba 01       	movw	r22, r20
+ 5cc:	60 95       	com	r22
+ 5ce:	62 23       	and	r22, r18
+ 5d0:	6b bb       	out	0x1b, r22	; 27
+ 5d2:	08 95       	ret
+		}
+		break;
+		
+		case 'B':
+		case 'b':
+		if(1== connect_pp)
+ 5d4:	41 30       	cpi	r20, 0x01	; 1
+ 5d6:	69 f4       	brne	.+26     	; 0x5f2 <GPIO_INTERNAL_PULLUP+0x92>
+		{
+			SET_BIT(PORTB,pin);
+ 5d8:	28 b3       	in	r18, 0x18	; 24
+ 5da:	81 e0       	ldi	r24, 0x01	; 1
+ 5dc:	90 e0       	ldi	r25, 0x00	; 0
+ 5de:	ac 01       	movw	r20, r24
+ 5e0:	02 c0       	rjmp	.+4      	; 0x5e6 <GPIO_INTERNAL_PULLUP+0x86>
+ 5e2:	44 0f       	add	r20, r20
+ 5e4:	55 1f       	adc	r21, r21
+ 5e6:	6a 95       	dec	r22
+ 5e8:	e2 f7       	brpl	.-8      	; 0x5e2 <GPIO_INTERNAL_PULLUP+0x82>
+ 5ea:	ba 01       	movw	r22, r20
+ 5ec:	62 2b       	or	r22, r18
+ 5ee:	68 bb       	out	0x18, r22	; 24
+ 5f0:	08 95       	ret
+		}
+		else
+		{
+			CLR_BIT(PORTB, pin);
+ 5f2:	28 b3       	in	r18, 0x18	; 24
+ 5f4:	81 e0       	ldi	r24, 0x01	; 1
+ 5f6:	90 e0       	ldi	r25, 0x00	; 0
+ 5f8:	ac 01       	movw	r20, r24
+ 5fa:	02 c0       	rjmp	.+4      	; 0x600 <GPIO_INTERNAL_PULLUP+0xa0>
+ 5fc:	44 0f       	add	r20, r20
+ 5fe:	55 1f       	adc	r21, r21
+ 600:	6a 95       	dec	r22
+ 602:	e2 f7       	brpl	.-8      	; 0x5fc <GPIO_INTERNAL_PULLUP+0x9c>
+ 604:	ba 01       	movw	r22, r20
+ 606:	60 95       	com	r22
+ 608:	62 23       	and	r22, r18
+ 60a:	68 bb       	out	0x18, r22	; 24
+ 60c:	08 95       	ret
+		}
+		break;
+		
+		case 'C':
+		case 'c':
+		if(1 == connect_pp)
+ 60e:	41 30       	cpi	r20, 0x01	; 1
+ 610:	69 f4       	brne	.+26     	; 0x62c <GPIO_INTERNAL_PULLUP+0xcc>
+		{
+			SET_BIT(PORTC,pin);
+ 612:	25 b3       	in	r18, 0x15	; 21
+ 614:	81 e0       	ldi	r24, 0x01	; 1
+ 616:	90 e0       	ldi	r25, 0x00	; 0
+ 618:	ac 01       	movw	r20, r24
+ 61a:	02 c0       	rjmp	.+4      	; 0x620 <GPIO_INTERNAL_PULLUP+0xc0>
+ 61c:	44 0f       	add	r20, r20
+ 61e:	55 1f       	adc	r21, r21
+ 620:	6a 95       	dec	r22
+ 622:	e2 f7       	brpl	.-8      	; 0x61c <GPIO_INTERNAL_PULLUP+0xbc>
+ 624:	ba 01       	movw	r22, r20
+ 626:	62 2b       	or	r22, r18
+ 628:	65 bb       	out	0x15, r22	; 21
+ 62a:	08 95       	ret
+		}
+		else
+		{
+     		CLR_BIT(PORTC, pin);
+ 62c:	25 b3       	in	r18, 0x15	; 21
+ 62e:	81 e0       	ldi	r24, 0x01	; 1
+ 630:	90 e0       	ldi	r25, 0x00	; 0
+ 632:	ac 01       	movw	r20, r24
+ 634:	02 c0       	rjmp	.+4      	; 0x63a <GPIO_INTERNAL_PULLUP+0xda>
+ 636:	44 0f       	add	r20, r20
+ 638:	55 1f       	adc	r21, r21
+ 63a:	6a 95       	dec	r22
+ 63c:	e2 f7       	brpl	.-8      	; 0x636 <GPIO_INTERNAL_PULLUP+0xd6>
+ 63e:	ba 01       	movw	r22, r20
+ 640:	60 95       	com	r22
+ 642:	62 23       	and	r22, r18
+ 644:	65 bb       	out	0x15, r22	; 21
+ 646:	08 95       	ret
+		}
+		break;
+			
+		case 'D':
+		case 'd':
+		if(1== connect_pp)
+ 648:	41 30       	cpi	r20, 0x01	; 1
+ 64a:	69 f4       	brne	.+26     	; 0x666 <GPIO_INTERNAL_PULLUP+0x106>
+		{
+			SET_BIT(PORTD,pin);
+ 64c:	22 b3       	in	r18, 0x12	; 18
+ 64e:	81 e0       	ldi	r24, 0x01	; 1
+ 650:	90 e0       	ldi	r25, 0x00	; 0
+ 652:	ac 01       	movw	r20, r24
+ 654:	02 c0       	rjmp	.+4      	; 0x65a <GPIO_INTERNAL_PULLUP+0xfa>
+ 656:	44 0f       	add	r20, r20
+ 658:	55 1f       	adc	r21, r21
+ 65a:	6a 95       	dec	r22
+ 65c:	e2 f7       	brpl	.-8      	; 0x656 <GPIO_INTERNAL_PULLUP+0xf6>
+ 65e:	ba 01       	movw	r22, r20
+ 660:	62 2b       	or	r22, r18
+ 662:	62 bb       	out	0x12, r22	; 18
+ 664:	08 95       	ret
+		}
+		else
+		{
+			CLR_BIT(PORTD, pin);
+ 666:	22 b3       	in	r18, 0x12	; 18
+ 668:	81 e0       	ldi	r24, 0x01	; 1
+ 66a:	90 e0       	ldi	r25, 0x00	; 0
+ 66c:	ac 01       	movw	r20, r24
+ 66e:	02 c0       	rjmp	.+4      	; 0x674 <GPIO_INTERNAL_PULLUP+0x114>
+ 670:	44 0f       	add	r20, r20
+ 672:	55 1f       	adc	r21, r21
+ 674:	6a 95       	dec	r22
+ 676:	e2 f7       	brpl	.-8      	; 0x670 <GPIO_INTERNAL_PULLUP+0x110>
+ 678:	ba 01       	movw	r22, r20
+ 67a:	60 95       	com	r22
+ 67c:	62 23       	and	r22, r18
+ 67e:	62 bb       	out	0x12, r22	; 18
+ 680:	08 95       	ret
+
+00000682 <GPIO_WRITE_LOW_NIBBLE>:
+}
+
+
+void GPIO_WRITE_LOW_NIBBLE(uint8 port, uint8 val)
+{
+	val &= 0X0F;
+ 682:	6f 70       	andi	r22, 0x0F	; 15
+	switch(port)
+ 684:	84 34       	cpi	r24, 0x44	; 68
+ 686:	51 f1       	breq	.+84     	; 0x6dc <GPIO_WRITE_LOW_NIBBLE+0x5a>
+ 688:	85 34       	cpi	r24, 0x45	; 69
+ 68a:	38 f4       	brcc	.+14     	; 0x69a <GPIO_WRITE_LOW_NIBBLE+0x18>
+ 68c:	82 34       	cpi	r24, 0x42	; 66
+ 68e:	c1 f0       	breq	.+48     	; 0x6c0 <GPIO_WRITE_LOW_NIBBLE+0x3e>
+ 690:	83 34       	cpi	r24, 0x43	; 67
+ 692:	e8 f4       	brcc	.+58     	; 0x6ce <GPIO_WRITE_LOW_NIBBLE+0x4c>
+ 694:	81 34       	cpi	r24, 0x41	; 65
+ 696:	41 f5       	brne	.+80     	; 0x6e8 <GPIO_WRITE_LOW_NIBBLE+0x66>
+ 698:	0c c0       	rjmp	.+24     	; 0x6b2 <GPIO_WRITE_LOW_NIBBLE+0x30>
+ 69a:	82 36       	cpi	r24, 0x62	; 98
+ 69c:	89 f0       	breq	.+34     	; 0x6c0 <GPIO_WRITE_LOW_NIBBLE+0x3e>
+ 69e:	83 36       	cpi	r24, 0x63	; 99
+ 6a0:	18 f4       	brcc	.+6      	; 0x6a8 <GPIO_WRITE_LOW_NIBBLE+0x26>
+ 6a2:	81 36       	cpi	r24, 0x61	; 97
+ 6a4:	09 f5       	brne	.+66     	; 0x6e8 <GPIO_WRITE_LOW_NIBBLE+0x66>
+ 6a6:	05 c0       	rjmp	.+10     	; 0x6b2 <GPIO_WRITE_LOW_NIBBLE+0x30>
+ 6a8:	83 36       	cpi	r24, 0x63	; 99
+ 6aa:	89 f0       	breq	.+34     	; 0x6ce <GPIO_WRITE_LOW_NIBBLE+0x4c>
+ 6ac:	84 36       	cpi	r24, 0x64	; 100
+ 6ae:	e1 f4       	brne	.+56     	; 0x6e8 <GPIO_WRITE_LOW_NIBBLE+0x66>
+ 6b0:	15 c0       	rjmp	.+42     	; 0x6dc <GPIO_WRITE_LOW_NIBBLE+0x5a>
+	{
+		case 'A':
+		case 'a':
+			PORTA &= 0XF0;
+ 6b2:	8b b3       	in	r24, 0x1b	; 27
+ 6b4:	80 7f       	andi	r24, 0xF0	; 240
+ 6b6:	8b bb       	out	0x1b, r24	; 27
+			PORTA |= val;
+ 6b8:	8b b3       	in	r24, 0x1b	; 27
+ 6ba:	68 2b       	or	r22, r24
+ 6bc:	6b bb       	out	0x1b, r22	; 27
+			break;
+ 6be:	08 95       	ret
+		
+		case 'B':
+		case 'b':
+			PORTB &= 0XF0;
+ 6c0:	88 b3       	in	r24, 0x18	; 24
+ 6c2:	80 7f       	andi	r24, 0xF0	; 240
+ 6c4:	88 bb       	out	0x18, r24	; 24
+			PORTB |= val;
+ 6c6:	88 b3       	in	r24, 0x18	; 24
+ 6c8:	68 2b       	or	r22, r24
+ 6ca:	68 bb       	out	0x18, r22	; 24
+			break;
+ 6cc:	08 95       	ret
+			
+		case 'C':
+		case 'c':
+			PORTC &= 0XF0;
+ 6ce:	85 b3       	in	r24, 0x15	; 21
+ 6d0:	80 7f       	andi	r24, 0xF0	; 240
+ 6d2:	85 bb       	out	0x15, r24	; 21
+			PORTC |= val;
+ 6d4:	85 b3       	in	r24, 0x15	; 21
+ 6d6:	68 2b       	or	r22, r24
+ 6d8:	65 bb       	out	0x15, r22	; 21
+			break;
+ 6da:	08 95       	ret
+			
+		case 'D':
+		case 'd':
+			PORTD &= 0XF0;
+ 6dc:	82 b3       	in	r24, 0x12	; 18
+ 6de:	80 7f       	andi	r24, 0xF0	; 240
+ 6e0:	82 bb       	out	0x12, r24	; 18
+			PORTD |= val;
+ 6e2:	82 b3       	in	r24, 0x12	; 18
+ 6e4:	68 2b       	or	r22, r24
+ 6e6:	62 bb       	out	0x12, r22	; 18
+ 6e8:	08 95       	ret
+
+000006ea <GPIO_WRITE_HIGH_NIBBLE>:
+	
+}
+
+void GPIO_WRITE_HIGH_NIBBLE(uint8 port, uint8 val)
+{
+	val <<= 4;
+ 6ea:	62 95       	swap	r22
+ 6ec:	60 7f       	andi	r22, 0xF0	; 240
+	switch(port)
+ 6ee:	84 34       	cpi	r24, 0x44	; 68
+ 6f0:	51 f1       	breq	.+84     	; 0x746 <GPIO_WRITE_HIGH_NIBBLE+0x5c>
+ 6f2:	85 34       	cpi	r24, 0x45	; 69
+ 6f4:	38 f4       	brcc	.+14     	; 0x704 <GPIO_WRITE_HIGH_NIBBLE+0x1a>
+ 6f6:	82 34       	cpi	r24, 0x42	; 66
+ 6f8:	c1 f0       	breq	.+48     	; 0x72a <GPIO_WRITE_HIGH_NIBBLE+0x40>
+ 6fa:	83 34       	cpi	r24, 0x43	; 67
+ 6fc:	e8 f4       	brcc	.+58     	; 0x738 <GPIO_WRITE_HIGH_NIBBLE+0x4e>
+ 6fe:	81 34       	cpi	r24, 0x41	; 65
+ 700:	41 f5       	brne	.+80     	; 0x752 <GPIO_WRITE_HIGH_NIBBLE+0x68>
+ 702:	0c c0       	rjmp	.+24     	; 0x71c <GPIO_WRITE_HIGH_NIBBLE+0x32>
+ 704:	82 36       	cpi	r24, 0x62	; 98
+ 706:	89 f0       	breq	.+34     	; 0x72a <GPIO_WRITE_HIGH_NIBBLE+0x40>
+ 708:	83 36       	cpi	r24, 0x63	; 99
+ 70a:	18 f4       	brcc	.+6      	; 0x712 <GPIO_WRITE_HIGH_NIBBLE+0x28>
+ 70c:	81 36       	cpi	r24, 0x61	; 97
+ 70e:	09 f5       	brne	.+66     	; 0x752 <GPIO_WRITE_HIGH_NIBBLE+0x68>
+ 710:	05 c0       	rjmp	.+10     	; 0x71c <GPIO_WRITE_HIGH_NIBBLE+0x32>
+ 712:	83 36       	cpi	r24, 0x63	; 99
+ 714:	89 f0       	breq	.+34     	; 0x738 <GPIO_WRITE_HIGH_NIBBLE+0x4e>
+ 716:	84 36       	cpi	r24, 0x64	; 100
+ 718:	e1 f4       	brne	.+56     	; 0x752 <GPIO_WRITE_HIGH_NIBBLE+0x68>
+ 71a:	15 c0       	rjmp	.+42     	; 0x746 <GPIO_WRITE_HIGH_NIBBLE+0x5c>
+	{
+		case 'A':
+		case 'a':
+		PORTA &= 0X0F;
+ 71c:	8b b3       	in	r24, 0x1b	; 27
+ 71e:	8f 70       	andi	r24, 0x0F	; 15
+ 720:	8b bb       	out	0x1b, r24	; 27
+		PORTA |= val;
+ 722:	8b b3       	in	r24, 0x1b	; 27
+ 724:	68 2b       	or	r22, r24
+ 726:	6b bb       	out	0x1b, r22	; 27
+		break;
+ 728:	08 95       	ret
+		
+		case 'B':
+		case 'b':
+		PORTB &= 0X0F;
+ 72a:	88 b3       	in	r24, 0x18	; 24
+ 72c:	8f 70       	andi	r24, 0x0F	; 15
+ 72e:	88 bb       	out	0x18, r24	; 24
+		PORTB |= val;
+ 730:	88 b3       	in	r24, 0x18	; 24
+ 732:	68 2b       	or	r22, r24
+ 734:	68 bb       	out	0x18, r22	; 24
+		break;
+ 736:	08 95       	ret
+		
+		case 'C':
+		case 'c':
+		PORTC &= 0X0F;
+ 738:	85 b3       	in	r24, 0x15	; 21
+ 73a:	8f 70       	andi	r24, 0x0F	; 15
+ 73c:	85 bb       	out	0x15, r24	; 21
+		PORTC |=val;
+ 73e:	85 b3       	in	r24, 0x15	; 21
+ 740:	68 2b       	or	r22, r24
+ 742:	65 bb       	out	0x15, r22	; 21
+		break;
+ 744:	08 95       	ret
+		
+		case 'D':
+		case 'd':
+		PORTD &= 0X0F;
+ 746:	82 b3       	in	r24, 0x12	; 18
+ 748:	8f 70       	andi	r24, 0x0F	; 15
+ 74a:	82 bb       	out	0x12, r24	; 18
+		PORTD |=val;
+ 74c:	82 b3       	in	r24, 0x12	; 18
+ 74e:	68 2b       	or	r22, r24
+ 750:	62 bb       	out	0x12, r22	; 18
+ 752:	08 95       	ret
+
+00000754 <KEYPAD_INIT>:
+#include <util/delay.h>
+
+void KEYPAD_INIT()
+{
+	//GPIO_SET_PORT_DIR(KP_PORT, 0X0F);
+	GPIO_SET_PIN_DIR(KP_PORT, 0,1);
+ 754:	84 e4       	ldi	r24, 0x44	; 68
+ 756:	60 e0       	ldi	r22, 0x00	; 0
+ 758:	41 e0       	ldi	r20, 0x01	; 1
+ 75a:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(KP_PORT, 1,1);
+ 75e:	84 e4       	ldi	r24, 0x44	; 68
+ 760:	61 e0       	ldi	r22, 0x01	; 1
+ 762:	41 e0       	ldi	r20, 0x01	; 1
+ 764:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(KP_PORT, 2,1);
+ 768:	84 e4       	ldi	r24, 0x44	; 68
+ 76a:	62 e0       	ldi	r22, 0x02	; 2
+ 76c:	41 e0       	ldi	r20, 0x01	; 1
+ 76e:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(KP_PORT, 3,1);
+ 772:	84 e4       	ldi	r24, 0x44	; 68
+ 774:	63 e0       	ldi	r22, 0x03	; 3
+ 776:	41 e0       	ldi	r20, 0x01	; 1
+ 778:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(KP_PORT, 4,0);
+ 77c:	84 e4       	ldi	r24, 0x44	; 68
+ 77e:	64 e0       	ldi	r22, 0x04	; 4
+ 780:	40 e0       	ldi	r20, 0x00	; 0
+ 782:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(KP_PORT, 5,0);
+ 786:	84 e4       	ldi	r24, 0x44	; 68
+ 788:	65 e0       	ldi	r22, 0x05	; 5
+ 78a:	40 e0       	ldi	r20, 0x00	; 0
+ 78c:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(KP_PORT, 6,0);
+ 790:	84 e4       	ldi	r24, 0x44	; 68
+ 792:	66 e0       	ldi	r22, 0x06	; 6
+ 794:	40 e0       	ldi	r20, 0x00	; 0
+ 796:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(KP_PORT, 7,0);
+ 79a:	84 e4       	ldi	r24, 0x44	; 68
+ 79c:	67 e0       	ldi	r22, 0x07	; 7
+ 79e:	40 e0       	ldi	r20, 0x00	; 0
+ 7a0:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_INTERNAL_PULLUP(KP_PORT, GPIO_PIN4, 1);
+ 7a4:	84 e4       	ldi	r24, 0x44	; 68
+ 7a6:	90 e0       	ldi	r25, 0x00	; 0
+ 7a8:	64 e0       	ldi	r22, 0x04	; 4
+ 7aa:	70 e0       	ldi	r23, 0x00	; 0
+ 7ac:	41 e0       	ldi	r20, 0x01	; 1
+ 7ae:	50 e0       	ldi	r21, 0x00	; 0
+ 7b0:	0e 94 b0 02 	call	0x560	; 0x560 <GPIO_INTERNAL_PULLUP>
+	GPIO_INTERNAL_PULLUP(KP_PORT, GPIO_PIN5, 1);
+ 7b4:	84 e4       	ldi	r24, 0x44	; 68
+ 7b6:	90 e0       	ldi	r25, 0x00	; 0
+ 7b8:	65 e0       	ldi	r22, 0x05	; 5
+ 7ba:	70 e0       	ldi	r23, 0x00	; 0
+ 7bc:	41 e0       	ldi	r20, 0x01	; 1
+ 7be:	50 e0       	ldi	r21, 0x00	; 0
+ 7c0:	0e 94 b0 02 	call	0x560	; 0x560 <GPIO_INTERNAL_PULLUP>
+	GPIO_INTERNAL_PULLUP(KP_PORT, GPIO_PIN6, 1);
+ 7c4:	84 e4       	ldi	r24, 0x44	; 68
+ 7c6:	90 e0       	ldi	r25, 0x00	; 0
+ 7c8:	66 e0       	ldi	r22, 0x06	; 6
+ 7ca:	70 e0       	ldi	r23, 0x00	; 0
+ 7cc:	41 e0       	ldi	r20, 0x01	; 1
+ 7ce:	50 e0       	ldi	r21, 0x00	; 0
+ 7d0:	0e 94 b0 02 	call	0x560	; 0x560 <GPIO_INTERNAL_PULLUP>
+	GPIO_INTERNAL_PULLUP(KP_PORT, GPIO_PIN7, 1);
+ 7d4:	84 e4       	ldi	r24, 0x44	; 68
+ 7d6:	90 e0       	ldi	r25, 0x00	; 0
+ 7d8:	67 e0       	ldi	r22, 0x07	; 7
+ 7da:	70 e0       	ldi	r23, 0x00	; 0
+ 7dc:	41 e0       	ldi	r20, 0x01	; 1
+ 7de:	50 e0       	ldi	r21, 0x00	; 0
+ 7e0:	0e 94 b0 02 	call	0x560	; 0x560 <GPIO_INTERNAL_PULLUP>
+}
+ 7e4:	08 95       	ret
+
+000007e6 <KEYPAD_CHECK_PRESS>:
+
+uint8 KEYPAD_CHECK_PRESS()
+{
+ 7e6:	0f 93       	push	r16
+ 7e8:	1f 93       	push	r17
+ 7ea:	cf 93       	push	r28
+ 7ec:	df 93       	push	r29
+ 7ee:	cd b7       	in	r28, 0x3d	; 61
+ 7f0:	de b7       	in	r29, 0x3e	; 62
+ 7f2:	60 97       	sbiw	r28, 0x10	; 16
+ 7f4:	0f b6       	in	r0, 0x3f	; 63
+ 7f6:	f8 94       	cli
+ 7f8:	de bf       	out	0x3e, r29	; 62
+ 7fa:	0f be       	out	0x3f, r0	; 63
+ 7fc:	cd bf       	out	0x3d, r28	; 61
+	uint8 arr[4][4] = {{'7','8','9','/'},
+ 7fe:	de 01       	movw	r26, r28
+ 800:	11 96       	adiw	r26, 0x01	; 1
+ 802:	e0 e6       	ldi	r30, 0x60	; 96
+ 804:	f0 e0       	ldi	r31, 0x00	; 0
+ 806:	80 e1       	ldi	r24, 0x10	; 16
+ 808:	01 90       	ld	r0, Z+
+ 80a:	0d 92       	st	X+, r0
+ 80c:	81 50       	subi	r24, 0x01	; 1
+ 80e:	e1 f7       	brne	.-8      	; 0x808 <KEYPAD_CHECK_PRESS+0x22>
+					   {'A','0','=','+'}};
+	uint8 row = 0X00;
+	uint8 col = 0X00;
+	uint8 pin_reg_val= 0X00;
+	uint8 return_val = NOT_PRESSED;
+	for(row=0 ; row<4; row++)
+ 810:	00 e0       	ldi	r16, 0x00	; 0
+	{
+		GPIO_WRITE_PIN(KP_PORT, GPIO_PIN0, 0X01);
+ 812:	84 e4       	ldi	r24, 0x44	; 68
+ 814:	60 e0       	ldi	r22, 0x00	; 0
+ 816:	41 e0       	ldi	r20, 0x01	; 1
+ 818:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+		GPIO_WRITE_PIN(KP_PORT, GPIO_PIN1, 0X01);
+ 81c:	84 e4       	ldi	r24, 0x44	; 68
+ 81e:	61 e0       	ldi	r22, 0x01	; 1
+ 820:	41 e0       	ldi	r20, 0x01	; 1
+ 822:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+		GPIO_WRITE_PIN(KP_PORT, GPIO_PIN2, 0X01);
+ 826:	84 e4       	ldi	r24, 0x44	; 68
+ 828:	62 e0       	ldi	r22, 0x02	; 2
+ 82a:	41 e0       	ldi	r20, 0x01	; 1
+ 82c:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+		GPIO_WRITE_PIN(KP_PORT, GPIO_PIN3, 0X01);
+ 830:	84 e4       	ldi	r24, 0x44	; 68
+ 832:	63 e0       	ldi	r22, 0x03	; 3
+ 834:	41 e0       	ldi	r20, 0x01	; 1
+ 836:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+		GPIO_WRITE_PIN(KP_PORT, row, 0X00);
+ 83a:	84 e4       	ldi	r24, 0x44	; 68
+ 83c:	60 2f       	mov	r22, r16
+ 83e:	40 e0       	ldi	r20, 0x00	; 0
+ 840:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+		for(col=0; col<4; col++)
+ 844:	10 e0       	ldi	r17, 0x00	; 0
+		{
+			pin_reg_val= GPIO_READ_PIN(KP_PORT , (col+4));
+ 846:	61 2f       	mov	r22, r17
+ 848:	6c 5f       	subi	r22, 0xFC	; 252
+ 84a:	84 e4       	ldi	r24, 0x44	; 68
+ 84c:	0e 94 c5 01 	call	0x38a	; 0x38a <GPIO_READ_PIN>
+			if(pin_reg_val == 0)
+ 850:	88 23       	and	r24, r24
+ 852:	61 f4       	brne	.+24     	; 0x86c <__stack+0xd>
+			{
+				return_val= arr[row][col];
+ 854:	e0 2f       	mov	r30, r16
+ 856:	f0 e0       	ldi	r31, 0x00	; 0
+ 858:	ee 0f       	add	r30, r30
+ 85a:	ff 1f       	adc	r31, r31
+ 85c:	ee 0f       	add	r30, r30
+ 85e:	ff 1f       	adc	r31, r31
+ 860:	e1 0f       	add	r30, r17
+ 862:	f1 1d       	adc	r31, r1
+ 864:	ec 0f       	add	r30, r28
+ 866:	fd 1f       	adc	r31, r29
+ 868:	81 81       	ldd	r24, Z+1	; 0x01
+ 86a:	04 c0       	rjmp	.+8      	; 0x874 <__stack+0x15>
+		GPIO_WRITE_PIN(KP_PORT, GPIO_PIN0, 0X01);
+		GPIO_WRITE_PIN(KP_PORT, GPIO_PIN1, 0X01);
+		GPIO_WRITE_PIN(KP_PORT, GPIO_PIN2, 0X01);
+		GPIO_WRITE_PIN(KP_PORT, GPIO_PIN3, 0X01);
+		GPIO_WRITE_PIN(KP_PORT, row, 0X00);
+		for(col=0; col<4; col++)
+ 86c:	1f 5f       	subi	r17, 0xFF	; 255
+ 86e:	14 30       	cpi	r17, 0x04	; 4
+ 870:	51 f7       	brne	.-44     	; 0x846 <KEYPAD_CHECK_PRESS+0x60>
+ 872:	0b c0       	rjmp	.+22     	; 0x88a <__stack+0x2b>
+			{
+				break;
+			}
+		}
+		return return_val;
+	}
+ 874:	60 96       	adiw	r28, 0x10	; 16
+ 876:	0f b6       	in	r0, 0x3f	; 63
+ 878:	f8 94       	cli
+ 87a:	de bf       	out	0x3e, r29	; 62
+ 87c:	0f be       	out	0x3f, r0	; 63
+ 87e:	cd bf       	out	0x3d, r28	; 61
+ 880:	df 91       	pop	r29
+ 882:	cf 91       	pop	r28
+ 884:	1f 91       	pop	r17
+ 886:	0f 91       	pop	r16
+ 888:	08 95       	ret
+					   {'A','0','=','+'}};
+	uint8 row = 0X00;
+	uint8 col = 0X00;
+	uint8 pin_reg_val= 0X00;
+	uint8 return_val = NOT_PRESSED;
+	for(row=0 ; row<4; row++)
+ 88a:	0f 5f       	subi	r16, 0xFF	; 255
+ 88c:	04 30       	cpi	r16, 0x04	; 4
+ 88e:	09 f6       	brne	.-126    	; 0x812 <KEYPAD_CHECK_PRESS+0x2c>
+ 890:	8f ef       	ldi	r24, 0xFF	; 255
+ 892:	f0 cf       	rjmp	.-32     	; 0x874 <__stack+0x15>
+
+00000894 <ENABLE_FALLING_EDGE>:
+	#endif	
+}
+
+static void ENABLE_FALLING_EDGE(void)
+{
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT, EN, GPIO_PIN_HIGH);
+ 894:	82 e4       	ldi	r24, 0x42	; 66
+ 896:	60 e0       	ldi	r22, 0x00	; 0
+ 898:	41 e0       	ldi	r20, 0x01	; 1
+ 89a:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 89e:	8f e9       	ldi	r24, 0x9F	; 159
+ 8a0:	9f e0       	ldi	r25, 0x0F	; 15
+ 8a2:	01 97       	sbiw	r24, 0x01	; 1
+ 8a4:	f1 f7       	brne	.-4      	; 0x8a2 <ENABLE_FALLING_EDGE+0xe>
+ 8a6:	00 c0       	rjmp	.+0      	; 0x8a8 <ENABLE_FALLING_EDGE+0x14>
+ 8a8:	00 00       	nop
+	_delay_ms(2);
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT, EN, GPIO_PIN_LOW);
+ 8aa:	82 e4       	ldi	r24, 0x42	; 66
+ 8ac:	60 e0       	ldi	r22, 0x00	; 0
+ 8ae:	40 e0       	ldi	r20, 0x00	; 0
+ 8b0:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+ 8b4:	8f e9       	ldi	r24, 0x9F	; 159
+ 8b6:	9f e0       	ldi	r25, 0x0F	; 15
+ 8b8:	01 97       	sbiw	r24, 0x01	; 1
+ 8ba:	f1 f7       	brne	.-4      	; 0x8b8 <ENABLE_FALLING_EDGE+0x24>
+ 8bc:	00 c0       	rjmp	.+0      	; 0x8be <ENABLE_FALLING_EDGE+0x2a>
+ 8be:	00 00       	nop
+	_delay_ms(2);
+}
+ 8c0:	08 95       	ret
+
+000008c2 <LCD_SEND_CMD>:
+
+void LCD_SEND_CMD(uint8 cmd)
+{
+ 8c2:	cf 93       	push	r28
+ 8c4:	c8 2f       	mov	r28, r24
+	GPIO_WRITE_PORT(LCD_DATA_PORT, cmd);
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT, RS, GPIO_PIN_LOW);
+	ENABLE_FALLING_EDGE();
+	
+	#elif defined FOUR_BIT_MODE
+	GPIO_WRITE_HIGH_NIBBLE(LCD_DATA_PORT, cmd>>4);
+ 8c6:	68 2f       	mov	r22, r24
+ 8c8:	62 95       	swap	r22
+ 8ca:	6f 70       	andi	r22, 0x0F	; 15
+ 8cc:	81 e4       	ldi	r24, 0x41	; 65
+ 8ce:	0e 94 75 03 	call	0x6ea	; 0x6ea <GPIO_WRITE_HIGH_NIBBLE>
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT, RS, GPIO_PIN_LOW);
+ 8d2:	82 e4       	ldi	r24, 0x42	; 66
+ 8d4:	61 e0       	ldi	r22, 0x01	; 1
+ 8d6:	40 e0       	ldi	r20, 0x00	; 0
+ 8d8:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+	ENABLE_FALLING_EDGE();
+ 8dc:	0e 94 4a 04 	call	0x894	; 0x894 <ENABLE_FALLING_EDGE>
+	GPIO_WRITE_HIGH_NIBBLE(LCD_DATA_PORT, cmd);
+ 8e0:	81 e4       	ldi	r24, 0x41	; 65
+ 8e2:	6c 2f       	mov	r22, r28
+ 8e4:	0e 94 75 03 	call	0x6ea	; 0x6ea <GPIO_WRITE_HIGH_NIBBLE>
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT, RS, GPIO_PIN_LOW);
+ 8e8:	82 e4       	ldi	r24, 0x42	; 66
+ 8ea:	61 e0       	ldi	r22, 0x01	; 1
+ 8ec:	40 e0       	ldi	r20, 0x00	; 0
+ 8ee:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+	ENABLE_FALLING_EDGE();
+ 8f2:	0e 94 4a 04 	call	0x894	; 0x894 <ENABLE_FALLING_EDGE>
+ 8f6:	8f ec       	ldi	r24, 0xCF	; 207
+ 8f8:	97 e0       	ldi	r25, 0x07	; 7
+ 8fa:	01 97       	sbiw	r24, 0x01	; 1
+ 8fc:	f1 f7       	brne	.-4      	; 0x8fa <LCD_SEND_CMD+0x38>
+ 8fe:	00 c0       	rjmp	.+0      	; 0x900 <LCD_SEND_CMD+0x3e>
+ 900:	00 00       	nop
+	#endif	
+	_delay_ms(1);
+}
+ 902:	cf 91       	pop	r28
+ 904:	08 95       	ret
+
+00000906 <LCD_INIT>:
+ 906:	8f e7       	ldi	r24, 0x7F	; 127
+ 908:	99 ea       	ldi	r25, 0xA9	; 169
+ 90a:	a3 e0       	ldi	r26, 0x03	; 3
+ 90c:	81 50       	subi	r24, 0x01	; 1
+ 90e:	90 40       	sbci	r25, 0x00	; 0
+ 910:	a0 40       	sbci	r26, 0x00	; 0
+ 912:	e1 f7       	brne	.-8      	; 0x90c <LCD_INIT+0x6>
+ 914:	00 c0       	rjmp	.+0      	; 0x916 <LCD_INIT+0x10>
+ 916:	00 00       	nop
+	_delay_ms(10);  
+	LCD_SEND_CMD(ENTRY_MODE);            // Entry mode 
+	_delay_ms(1);
+	
+	#elif defined FOUR_BIT_MODE
+	GPIO_SET_PIN_DIR(LCD_DATA_PORT,GPIO_PIN4, GPIO_PIN_OUTPUT);
+ 918:	81 e4       	ldi	r24, 0x41	; 65
+ 91a:	64 e0       	ldi	r22, 0x04	; 4
+ 91c:	41 e0       	ldi	r20, 0x01	; 1
+ 91e:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(LCD_DATA_PORT,GPIO_PIN5, GPIO_PIN_OUTPUT);
+ 922:	81 e4       	ldi	r24, 0x41	; 65
+ 924:	65 e0       	ldi	r22, 0x05	; 5
+ 926:	41 e0       	ldi	r20, 0x01	; 1
+ 928:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(LCD_DATA_PORT,GPIO_PIN6, GPIO_PIN_OUTPUT);
+ 92c:	81 e4       	ldi	r24, 0x41	; 65
+ 92e:	66 e0       	ldi	r22, 0x06	; 6
+ 930:	41 e0       	ldi	r20, 0x01	; 1
+ 932:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(LCD_DATA_PORT,GPIO_PIN7, GPIO_PIN_OUTPUT);
+ 936:	81 e4       	ldi	r24, 0x41	; 65
+ 938:	67 e0       	ldi	r22, 0x07	; 7
+ 93a:	41 e0       	ldi	r20, 0x01	; 1
+ 93c:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(LCD_CONTROL_PORT, EN, GPIO_PIN_OUTPUT);
+ 940:	82 e4       	ldi	r24, 0x42	; 66
+ 942:	60 e0       	ldi	r22, 0x00	; 0
+ 944:	41 e0       	ldi	r20, 0x01	; 1
+ 946:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(LCD_CONTROL_PORT, RW, GPIO_PIN_OUTPUT);
+ 94a:	82 e4       	ldi	r24, 0x42	; 66
+ 94c:	62 e0       	ldi	r22, 0x02	; 2
+ 94e:	41 e0       	ldi	r20, 0x01	; 1
+ 950:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_SET_PIN_DIR(LCD_CONTROL_PORT, RS, GPIO_PIN_OUTPUT);
+ 954:	82 e4       	ldi	r24, 0x42	; 66
+ 956:	61 e0       	ldi	r22, 0x01	; 1
+ 958:	41 e0       	ldi	r20, 0x01	; 1
+ 95a:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT,   RW, GPIO_PIN_LOW);
+ 95e:	82 e4       	ldi	r24, 0x42	; 66
+ 960:	62 e0       	ldi	r22, 0x02	; 2
+ 962:	40 e0       	ldi	r20, 0x00	; 0
+ 964:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+	
+	LCD_SEND_CMD(RETURN_HOME);           // Return home
+ 968:	82 e0       	ldi	r24, 0x02	; 2
+ 96a:	0e 94 61 04 	call	0x8c2	; 0x8c2 <LCD_SEND_CMD>
+ 96e:	af e1       	ldi	r26, 0x1F	; 31
+ 970:	be e4       	ldi	r27, 0x4E	; 78
+ 972:	11 97       	sbiw	r26, 0x01	; 1
+ 974:	f1 f7       	brne	.-4      	; 0x972 <LCD_INIT+0x6c>
+ 976:	00 c0       	rjmp	.+0      	; 0x978 <LCD_INIT+0x72>
+ 978:	00 00       	nop
+	_delay_ms(10);
+	LCD_SEND_CMD(FOUR_BITS);             // Mode (4 bits)
+ 97a:	88 e2       	ldi	r24, 0x28	; 40
+ 97c:	0e 94 61 04 	call	0x8c2	; 0x8c2 <LCD_SEND_CMD>
+ 980:	8f ec       	ldi	r24, 0xCF	; 207
+ 982:	97 e0       	ldi	r25, 0x07	; 7
+ 984:	01 97       	sbiw	r24, 0x01	; 1
+ 986:	f1 f7       	brne	.-4      	; 0x984 <LCD_INIT+0x7e>
+ 988:	00 c0       	rjmp	.+0      	; 0x98a <LCD_INIT+0x84>
+ 98a:	00 00       	nop
+	_delay_ms(1);
+	LCD_SEND_CMD(CURSOR_ON_DISPLAY_ON);  //Display cursor on
+ 98c:	8e e0       	ldi	r24, 0x0E	; 14
+ 98e:	0e 94 61 04 	call	0x8c2	; 0x8c2 <LCD_SEND_CMD>
+ 992:	af ec       	ldi	r26, 0xCF	; 207
+ 994:	b7 e0       	ldi	r27, 0x07	; 7
+ 996:	11 97       	sbiw	r26, 0x01	; 1
+ 998:	f1 f7       	brne	.-4      	; 0x996 <LCD_INIT+0x90>
+ 99a:	00 c0       	rjmp	.+0      	; 0x99c <LCD_INIT+0x96>
+ 99c:	00 00       	nop
+	_delay_ms(1);
+	LCD_SEND_CMD(CLR_SCREEN);            // Clear screen
+ 99e:	81 e0       	ldi	r24, 0x01	; 1
+ 9a0:	0e 94 61 04 	call	0x8c2	; 0x8c2 <LCD_SEND_CMD>
+ 9a4:	8f e1       	ldi	r24, 0x1F	; 31
+ 9a6:	9e e4       	ldi	r25, 0x4E	; 78
+ 9a8:	01 97       	sbiw	r24, 0x01	; 1
+ 9aa:	f1 f7       	brne	.-4      	; 0x9a8 <LCD_INIT+0xa2>
+ 9ac:	00 c0       	rjmp	.+0      	; 0x9ae <LCD_INIT+0xa8>
+ 9ae:	00 00       	nop
+	_delay_ms(10);
+	LCD_SEND_CMD(ENTRY_MODE);            //Entry mode
+ 9b0:	86 e0       	ldi	r24, 0x06	; 6
+ 9b2:	0e 94 61 04 	call	0x8c2	; 0x8c2 <LCD_SEND_CMD>
+ 9b6:	af ec       	ldi	r26, 0xCF	; 207
+ 9b8:	b7 e0       	ldi	r27, 0x07	; 7
+ 9ba:	11 97       	sbiw	r26, 0x01	; 1
+ 9bc:	f1 f7       	brne	.-4      	; 0x9ba <LCD_INIT+0xb4>
+ 9be:	00 c0       	rjmp	.+0      	; 0x9c0 <LCD_INIT+0xba>
+ 9c0:	00 00       	nop
+	_delay_ms(1);
+	#endif	
+}
+ 9c2:	08 95       	ret
+
+000009c4 <LCD_SEND_CAHR>:
+	#endif	
+	_delay_ms(1);
+}
+
+void LCD_SEND_CAHR(uint8 data)
+{
+ 9c4:	cf 93       	push	r28
+ 9c6:	c8 2f       	mov	r28, r24
+	GPIO_WRITE_PORT(LCD_DATA_PORT, data);
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT, RS, GPIO_PIN_HIGH);
+	ENABLE_FALLING_EDGE();
+	
+	#elif defined FOUR_BIT_MODE
+	GPIO_WRITE_HIGH_NIBBLE(LCD_DATA_PORT, data>>4);
+ 9c8:	68 2f       	mov	r22, r24
+ 9ca:	62 95       	swap	r22
+ 9cc:	6f 70       	andi	r22, 0x0F	; 15
+ 9ce:	81 e4       	ldi	r24, 0x41	; 65
+ 9d0:	0e 94 75 03 	call	0x6ea	; 0x6ea <GPIO_WRITE_HIGH_NIBBLE>
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT, RS, GPIO_PIN_HIGH);
+ 9d4:	82 e4       	ldi	r24, 0x42	; 66
+ 9d6:	61 e0       	ldi	r22, 0x01	; 1
+ 9d8:	41 e0       	ldi	r20, 0x01	; 1
+ 9da:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+	ENABLE_FALLING_EDGE();
+ 9de:	0e 94 4a 04 	call	0x894	; 0x894 <ENABLE_FALLING_EDGE>
+	GPIO_WRITE_HIGH_NIBBLE(LCD_DATA_PORT, data);
+ 9e2:	81 e4       	ldi	r24, 0x41	; 65
+ 9e4:	6c 2f       	mov	r22, r28
+ 9e6:	0e 94 75 03 	call	0x6ea	; 0x6ea <GPIO_WRITE_HIGH_NIBBLE>
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT, RS, GPIO_PIN_HIGH);
+ 9ea:	82 e4       	ldi	r24, 0x42	; 66
+ 9ec:	61 e0       	ldi	r22, 0x01	; 1
+ 9ee:	41 e0       	ldi	r20, 0x01	; 1
+ 9f0:	0e 94 e7 00 	call	0x1ce	; 0x1ce <GPIO_WRITE_PIN>
+	ENABLE_FALLING_EDGE();
+ 9f4:	0e 94 4a 04 	call	0x894	; 0x894 <ENABLE_FALLING_EDGE>
+ 9f8:	8f ec       	ldi	r24, 0xCF	; 207
+ 9fa:	97 e0       	ldi	r25, 0x07	; 7
+ 9fc:	01 97       	sbiw	r24, 0x01	; 1
+ 9fe:	f1 f7       	brne	.-4      	; 0x9fc <LCD_SEND_CAHR+0x38>
+ a00:	00 c0       	rjmp	.+0      	; 0xa02 <LCD_SEND_CAHR+0x3e>
+ a02:	00 00       	nop
+	#endif	
+	_delay_ms(1);
+}
+ a04:	cf 91       	pop	r28
+ a06:	08 95       	ret
+
+00000a08 <LCD_SEND_STRING>:
+void LCD_SEND_STRING(uint8 *data)
+{
+ a08:	cf 93       	push	r28
+ a0a:	df 93       	push	r29
+ a0c:	ec 01       	movw	r28, r24
+	while((*data) != '\0')
+ a0e:	88 81       	ld	r24, Y
+ a10:	88 23       	and	r24, r24
+ a12:	31 f0       	breq	.+12     	; 0xa20 <LCD_SEND_STRING+0x18>
+	GPIO_WRITE_PIN(LCD_CONTROL_PORT, RS, GPIO_PIN_HIGH);
+	ENABLE_FALLING_EDGE();
+	#endif	
+	_delay_ms(1);
+}
+void LCD_SEND_STRING(uint8 *data)
+ a14:	21 96       	adiw	r28, 0x01	; 1
+{
+	while((*data) != '\0')
+	{
+		LCD_SEND_CAHR(*data);
+ a16:	0e 94 e2 04 	call	0x9c4	; 0x9c4 <LCD_SEND_CAHR>
+	#endif	
+	_delay_ms(1);
+}
+void LCD_SEND_STRING(uint8 *data)
+{
+	while((*data) != '\0')
+ a1a:	89 91       	ld	r24, Y+
+ a1c:	88 23       	and	r24, r24
+ a1e:	d9 f7       	brne	.-10     	; 0xa16 <LCD_SEND_STRING+0xe>
+	{
+		LCD_SEND_CAHR(*data);
+		data++;
+	}
+	
+}
+ a20:	df 91       	pop	r29
+ a22:	cf 91       	pop	r28
+ a24:	08 95       	ret
+
+00000a26 <LCD_CLR_SCREEN>:
+
+void LCD_CLR_SCREEN(void)
+{
+	LCD_SEND_CMD(CLR_SCREEN);
+ a26:	81 e0       	ldi	r24, 0x01	; 1
+ a28:	0e 94 61 04 	call	0x8c2	; 0x8c2 <LCD_SEND_CMD>
+ a2c:	8f e1       	ldi	r24, 0x1F	; 31
+ a2e:	9e e4       	ldi	r25, 0x4E	; 78
+ a30:	01 97       	sbiw	r24, 0x01	; 1
+ a32:	f1 f7       	brne	.-4      	; 0xa30 <LCD_CLR_SCREEN+0xa>
+ a34:	00 c0       	rjmp	.+0      	; 0xa36 <LCD_CLR_SCREEN+0x10>
+ a36:	00 00       	nop
+	_delay_ms(10);
+}
+ a38:	08 95       	ret
+
+00000a3a <LCD_MOVE_CURSOR>:
+
+void LCD_MOVE_CURSOR (uint8 row, uint8 col)
+{
+	uint8 data= '\0';
+	if(row<1 || row>2 || col<1 || col>16)
+ a3a:	98 2f       	mov	r25, r24
+ a3c:	91 50       	subi	r25, 0x01	; 1
+ a3e:	92 30       	cpi	r25, 0x02	; 2
+ a40:	70 f4       	brcc	.+28     	; 0xa5e <LCD_MOVE_CURSOR+0x24>
+ a42:	66 23       	and	r22, r22
+ a44:	71 f0       	breq	.+28     	; 0xa62 <LCD_MOVE_CURSOR+0x28>
+ a46:	61 31       	cpi	r22, 0x11	; 17
+ a48:	70 f4       	brcc	.+28     	; 0xa66 <LCD_MOVE_CURSOR+0x2c>
+	{
+		data = 0X80;
+	}
+	else if(row == 1)
+ a4a:	81 30       	cpi	r24, 0x01	; 1
+ a4c:	19 f4       	brne	.+6      	; 0xa54 <LCD_MOVE_CURSOR+0x1a>
+	{
+		data = 0X80 + (col-1);
+ a4e:	86 2f       	mov	r24, r22
+ a50:	81 58       	subi	r24, 0x81	; 129
+ a52:	0c c0       	rjmp	.+24     	; 0xa6c <LCD_MOVE_CURSOR+0x32>
+	}
+	else if(row == 2)
+ a54:	82 30       	cpi	r24, 0x02	; 2
+ a56:	49 f4       	brne	.+18     	; 0xa6a <LCD_MOVE_CURSOR+0x30>
+	{
+		data = 0Xc0+ (col-1);
+ a58:	86 2f       	mov	r24, r22
+ a5a:	81 54       	subi	r24, 0x41	; 65
+ a5c:	07 c0       	rjmp	.+14     	; 0xa6c <LCD_MOVE_CURSOR+0x32>
+void LCD_MOVE_CURSOR (uint8 row, uint8 col)
+{
+	uint8 data= '\0';
+	if(row<1 || row>2 || col<1 || col>16)
+	{
+		data = 0X80;
+ a5e:	80 e8       	ldi	r24, 0x80	; 128
+ a60:	05 c0       	rjmp	.+10     	; 0xa6c <LCD_MOVE_CURSOR+0x32>
+ a62:	80 e8       	ldi	r24, 0x80	; 128
+ a64:	03 c0       	rjmp	.+6      	; 0xa6c <LCD_MOVE_CURSOR+0x32>
+ a66:	80 e8       	ldi	r24, 0x80	; 128
+ a68:	01 c0       	rjmp	.+2      	; 0xa6c <LCD_MOVE_CURSOR+0x32>
+	_delay_ms(10);
+}
+
+void LCD_MOVE_CURSOR (uint8 row, uint8 col)
+{
+	uint8 data= '\0';
+ a6a:	80 e0       	ldi	r24, 0x00	; 0
+	else if(row == 2)
+	{
+		data = 0Xc0+ (col-1);
+	}
+	else{}
+	LCD_SEND_CMD(data);
+ a6c:	0e 94 61 04 	call	0x8c2	; 0x8c2 <LCD_SEND_CMD>
+ a70:	8f ec       	ldi	r24, 0xCF	; 207
+ a72:	97 e0       	ldi	r25, 0x07	; 7
+ a74:	01 97       	sbiw	r24, 0x01	; 1
+ a76:	f1 f7       	brne	.-4      	; 0xa74 <LCD_MOVE_CURSOR+0x3a>
+ a78:	00 c0       	rjmp	.+0      	; 0xa7a <LCD_MOVE_CURSOR+0x40>
+ a7a:	00 00       	nop
+	_delay_ms(1);
+ a7c:	08 95       	ret
+
+00000a7e <PUSH_BUTTON_INIT>:
+
+
+
+void PUSH_BUTTON_INIT(uint8 port, uint8 pin)
+{
+	GPIO_SET_PIN_DIR(port, pin, GPIO_PIN_INPUT);
+ a7e:	40 e0       	ldi	r20, 0x00	; 0
+ a80:	0e 94 56 00 	call	0xac	; 0xac <GPIO_SET_PIN_DIR>
+}
+ a84:	08 95       	ret
+
+00000a86 <PUSH_BUTTON_READ>:
+
+uint8 PUSH_BUTTON_READ(uint8 port, uint8 pin)
+{
+	uint8 ret_val= 0x00;
+	ret_val = GPIO_READ_PIN(port, pin);
+ a86:	0e 94 c5 01 	call	0x38a	; 0x38a <GPIO_READ_PIN>
+	return ret_val;
+ a8a:	08 95       	ret
+
+00000a8c <main>:
+uint8 flag=0;
+uint8 i;
+
+
+int main(void)
+{
+ a8c:	2f 92       	push	r2
+ a8e:	3f 92       	push	r3
+ a90:	4f 92       	push	r4
+ a92:	5f 92       	push	r5
+ a94:	6f 92       	push	r6
+ a96:	7f 92       	push	r7
+ a98:	8f 92       	push	r8
+ a9a:	9f 92       	push	r9
+ a9c:	af 92       	push	r10
+ a9e:	bf 92       	push	r11
+ aa0:	cf 92       	push	r12
+ aa2:	df 92       	push	r13
+ aa4:	ef 92       	push	r14
+ aa6:	ff 92       	push	r15
+ aa8:	0f 93       	push	r16
+ aaa:	1f 93       	push	r17
+ aac:	cf 93       	push	r28
+ aae:	df 93       	push	r29
+	LCD_INIT();
+ ab0:	0e 94 83 04 	call	0x906	; 0x906 <LCD_INIT>
+	KEYPAD_INIT();
+ ab4:	0e 94 aa 03 	call	0x754	; 0x754 <KEYPAD_INIT>
+	PUSH_BUTTON_INIT('D',GPIO_PIN2);
+	sei();   // to open global interrupt bit (I-bit)
+	MCUCR |= (1<<ISC01)|(1<<ISC00); // to select rising edge mode
+	GICR  |= (1<<INT0);*/
+
+	if(NOT_PRESSED == EEPROM_READ(STATUS_LOCATION))
+ ab8:	80 e2       	ldi	r24, 0x20	; 32
+ aba:	90 e0       	ldi	r25, 0x00	; 0
+ abc:	0e 94 51 00 	call	0xa2	; 0xa2 <EEPROM_READ>
+ ac0:	8f 3f       	cpi	r24, 0xFF	; 255
+ ac2:	91 05       	cpc	r25, r1
+ ac4:	09 f0       	breq	.+2      	; 0xac8 <main+0x3c>
+ ac6:	2c c1       	rjmp	.+600    	; 0xd20 <main+0x294>
+	{
+		/** SET PASSWORD **/
+		LCD_SEND_STRING("Set pass:");
+ ac8:	80 e7       	ldi	r24, 0x70	; 112
+ aca:	90 e0       	ldi	r25, 0x00	; 0
+ acc:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+		for(i=0; i<4; i++)
+ ad0:	10 92 fb 00 	sts	0x00FB, r1
+		{
+			do
+			{
+				pass_val = KEYPAD_CHECK_PRESS();
+ ad4:	0e 94 f3 03 	call	0x7e6	; 0x7e6 <KEYPAD_CHECK_PRESS>
+ ad8:	80 93 f8 00 	sts	0x00F8, r24
+			} while (NOT_PRESSED == pass_val);
+ adc:	8f 3f       	cpi	r24, 0xFF	; 255
+ ade:	d1 f3       	breq	.-12     	; 0xad4 <main+0x48>
+			LCD_SEND_CAHR(pass_val);
+ ae0:	90 e0       	ldi	r25, 0x00	; 0
+ ae2:	0e 94 e2 04 	call	0x9c4	; 0x9c4 <LCD_SEND_CAHR>
+ ae6:	8f ef       	ldi	r24, 0xFF	; 255
+ ae8:	92 e5       	ldi	r25, 0x52	; 82
+ aea:	a7 e0       	ldi	r26, 0x07	; 7
+ aec:	81 50       	subi	r24, 0x01	; 1
+ aee:	90 40       	sbci	r25, 0x00	; 0
+ af0:	a0 40       	sbci	r26, 0x00	; 0
+ af2:	e1 f7       	brne	.-8      	; 0xaec <main+0x60>
+ af4:	00 c0       	rjmp	.+0      	; 0xaf6 <main+0x6a>
+ af6:	00 00       	nop
+			_delay_ms(300);
+			LCD_MOVE_CURSOR(1,10+i);
+ af8:	60 91 fb 00 	lds	r22, 0x00FB
+ afc:	70 e0       	ldi	r23, 0x00	; 0
+ afe:	66 5f       	subi	r22, 0xF6	; 246
+ b00:	7f 4f       	sbci	r23, 0xFF	; 255
+ b02:	81 e0       	ldi	r24, 0x01	; 1
+ b04:	90 e0       	ldi	r25, 0x00	; 0
+ b06:	0e 94 1d 05 	call	0xa3a	; 0xa3a <LCD_MOVE_CURSOR>
+			LCD_SEND_CAHR('*');
+ b0a:	8a e2       	ldi	r24, 0x2A	; 42
+ b0c:	90 e0       	ldi	r25, 0x00	; 0
+ b0e:	0e 94 e2 04 	call	0x9c4	; 0x9c4 <LCD_SEND_CAHR>
+			EEPROM_WRITE(PASS_LOCATION_1+i,pass_val);
+ b12:	80 91 fb 00 	lds	r24, 0x00FB
+ b16:	90 e0       	ldi	r25, 0x00	; 0
+ b18:	60 91 f8 00 	lds	r22, 0x00F8
+ b1c:	81 96       	adiw	r24, 0x21	; 33
+ b1e:	70 e0       	ldi	r23, 0x00	; 0
+ b20:	0e 94 49 00 	call	0x92	; 0x92 <EEPROM_WRITE>
+
+	if(NOT_PRESSED == EEPROM_READ(STATUS_LOCATION))
+	{
+		/** SET PASSWORD **/
+		LCD_SEND_STRING("Set pass:");
+		for(i=0; i<4; i++)
+ b24:	80 91 fb 00 	lds	r24, 0x00FB
+ b28:	8f 5f       	subi	r24, 0xFF	; 255
+ b2a:	80 93 fb 00 	sts	0x00FB, r24
+ b2e:	84 30       	cpi	r24, 0x04	; 4
+ b30:	88 f2       	brcs	.-94     	; 0xad4 <main+0x48>
+			_delay_ms(300);
+			LCD_MOVE_CURSOR(1,10+i);
+			LCD_SEND_CAHR('*');
+			EEPROM_WRITE(PASS_LOCATION_1+i,pass_val);
+		}
+		EEPROM_WRITE(STATUS_LOCATION, 0X00);	
+ b32:	80 e2       	ldi	r24, 0x20	; 32
+ b34:	90 e0       	ldi	r25, 0x00	; 0
+ b36:	60 e0       	ldi	r22, 0x00	; 0
+ b38:	70 e0       	ldi	r23, 0x00	; 0
+ b3a:	0e 94 49 00 	call	0x92	; 0x92 <EEPROM_WRITE>
+ b3e:	f0 c0       	rjmp	.+480    	; 0xd20 <main+0x294>
+	}
+	
+    while(!flag)
+    {
+        //TODO:: Please write your application code 
+		pass_arr[0] = pass_arr[1] = pass_arr[2] = pass_arr[3]= NOT_PRESSED;
+ b40:	8f ef       	ldi	r24, 0xFF	; 255
+ b42:	d8 01       	movw	r26, r16
+ b44:	8c 93       	st	X, r24
+ b46:	f7 01       	movw	r30, r14
+ b48:	80 83       	st	Z, r24
+ b4a:	80 93 fd 00 	sts	0x00FD, r24
+ b4e:	80 93 fc 00 	sts	0x00FC, r24
+		LCD_CLR_SCREEN();
+ b52:	0e 94 13 05 	call	0xa26	; 0xa26 <LCD_CLR_SCREEN>
+		LCD_SEND_STRING("write pass:");
+ b56:	c6 01       	movw	r24, r12
+ b58:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+		for(i=0; i<4; i++)
+ b5c:	10 92 fb 00 	sts	0x00FB, r1
+		{
+			do 
+			{
+				pass_arr[i] = KEYPAD_CHECK_PRESS(); 
+ b60:	c0 91 fb 00 	lds	r28, 0x00FB
+ b64:	d0 e0       	ldi	r29, 0x00	; 0
+ b66:	0e 94 f3 03 	call	0x7e6	; 0x7e6 <KEYPAD_CHECK_PRESS>
+ b6a:	fe 01       	movw	r30, r28
+ b6c:	e4 50       	subi	r30, 0x04	; 4
+ b6e:	ff 4f       	sbci	r31, 0xFF	; 255
+ b70:	80 83       	st	Z, r24
+			} while (pass_arr[i] == NOT_PRESSED);
+ b72:	80 91 fb 00 	lds	r24, 0x00FB
+ b76:	90 e0       	ldi	r25, 0x00	; 0
+ b78:	84 50       	subi	r24, 0x04	; 4
+ b7a:	9f 4f       	sbci	r25, 0xFF	; 255
+ b7c:	dc 01       	movw	r26, r24
+ b7e:	8c 91       	ld	r24, X
+ b80:	8f 3f       	cpi	r24, 0xFF	; 255
+ b82:	71 f3       	breq	.-36     	; 0xb60 <main+0xd4>
+			LCD_SEND_CAHR(pass_arr[i]);
+ b84:	90 e0       	ldi	r25, 0x00	; 0
+ b86:	0e 94 e2 04 	call	0x9c4	; 0x9c4 <LCD_SEND_CAHR>
+ b8a:	8f ef       	ldi	r24, 0xFF	; 255
+ b8c:	92 e5       	ldi	r25, 0x52	; 82
+ b8e:	a7 e0       	ldi	r26, 0x07	; 7
+ b90:	81 50       	subi	r24, 0x01	; 1
+ b92:	90 40       	sbci	r25, 0x00	; 0
+ b94:	a0 40       	sbci	r26, 0x00	; 0
+ b96:	e1 f7       	brne	.-8      	; 0xb90 <main+0x104>
+ b98:	00 c0       	rjmp	.+0      	; 0xb9a <main+0x10e>
+ b9a:	00 00       	nop
+			_delay_ms(300);
+			LCD_MOVE_CURSOR(1,12+i);
+ b9c:	60 91 fb 00 	lds	r22, 0x00FB
+ ba0:	70 e0       	ldi	r23, 0x00	; 0
+ ba2:	64 5f       	subi	r22, 0xF4	; 244
+ ba4:	7f 4f       	sbci	r23, 0xFF	; 255
+ ba6:	81 e0       	ldi	r24, 0x01	; 1
+ ba8:	90 e0       	ldi	r25, 0x00	; 0
+ baa:	0e 94 1d 05 	call	0xa3a	; 0xa3a <LCD_MOVE_CURSOR>
+			LCD_SEND_CAHR('*');
+ bae:	8a e2       	ldi	r24, 0x2A	; 42
+ bb0:	90 e0       	ldi	r25, 0x00	; 0
+ bb2:	0e 94 e2 04 	call	0x9c4	; 0x9c4 <LCD_SEND_CAHR>
+    {
+        //TODO:: Please write your application code 
+		pass_arr[0] = pass_arr[1] = pass_arr[2] = pass_arr[3]= NOT_PRESSED;
+		LCD_CLR_SCREEN();
+		LCD_SEND_STRING("write pass:");
+		for(i=0; i<4; i++)
+ bb6:	80 91 fb 00 	lds	r24, 0x00FB
+ bba:	8f 5f       	subi	r24, 0xFF	; 255
+ bbc:	80 93 fb 00 	sts	0x00FB, r24
+ bc0:	84 30       	cpi	r24, 0x04	; 4
+ bc2:	70 f2       	brcs	.-100    	; 0xb60 <main+0xd4>
+			LCD_SEND_CAHR(pass_arr[i]);
+			_delay_ms(300);
+			LCD_MOVE_CURSOR(1,12+i);
+			LCD_SEND_CAHR('*');
+		}
+		if((EEPROM_READ(PASS_LOCATION_1)==pass_arr[0]) && EEPROM_READ(PASS_LOCATION_2)== pass_arr[1] && EEPROM_READ(PASS_LOCATION_3)== pass_arr[2] && EEPROM_READ(PASS_LOCATION_4)== pass_arr[3])
+ bc4:	81 e2       	ldi	r24, 0x21	; 33
+ bc6:	90 e0       	ldi	r25, 0x00	; 0
+ bc8:	0e 94 51 00 	call	0xa2	; 0xa2 <EEPROM_READ>
+ bcc:	d5 01       	movw	r26, r10
+ bce:	2c 91       	ld	r18, X
+ bd0:	30 e0       	ldi	r19, 0x00	; 0
+ bd2:	82 17       	cp	r24, r18
+ bd4:	93 07       	cpc	r25, r19
+ bd6:	a1 f5       	brne	.+104    	; 0xc40 <main+0x1b4>
+ bd8:	82 e2       	ldi	r24, 0x22	; 34
+ bda:	90 e0       	ldi	r25, 0x00	; 0
+ bdc:	0e 94 51 00 	call	0xa2	; 0xa2 <EEPROM_READ>
+ be0:	ed ef       	ldi	r30, 0xFD	; 253
+ be2:	f0 e0       	ldi	r31, 0x00	; 0
+ be4:	20 81       	ld	r18, Z
+ be6:	30 e0       	ldi	r19, 0x00	; 0
+ be8:	82 17       	cp	r24, r18
+ bea:	93 07       	cpc	r25, r19
+ bec:	49 f5       	brne	.+82     	; 0xc40 <main+0x1b4>
+ bee:	83 e2       	ldi	r24, 0x23	; 35
+ bf0:	90 e0       	ldi	r25, 0x00	; 0
+ bf2:	0e 94 51 00 	call	0xa2	; 0xa2 <EEPROM_READ>
+ bf6:	ae ef       	ldi	r26, 0xFE	; 254
+ bf8:	b0 e0       	ldi	r27, 0x00	; 0
+ bfa:	2c 91       	ld	r18, X
+ bfc:	30 e0       	ldi	r19, 0x00	; 0
+ bfe:	82 17       	cp	r24, r18
+ c00:	93 07       	cpc	r25, r19
+ c02:	f1 f4       	brne	.+60     	; 0xc40 <main+0x1b4>
+ c04:	84 e2       	ldi	r24, 0x24	; 36
+ c06:	90 e0       	ldi	r25, 0x00	; 0
+ c08:	0e 94 51 00 	call	0xa2	; 0xa2 <EEPROM_READ>
+ c0c:	f8 01       	movw	r30, r16
+ c0e:	20 81       	ld	r18, Z
+ c10:	30 e0       	ldi	r19, 0x00	; 0
+ c12:	82 17       	cp	r24, r18
+ c14:	93 07       	cpc	r25, r19
+ c16:	a1 f4       	brne	.+40     	; 0xc40 <main+0x1b4>
+		{
+			LCD_CLR_SCREEN();
+ c18:	0e 94 13 05 	call	0xa26	; 0xa26 <LCD_CLR_SCREEN>
+			LCD_SEND_STRING("Right password");
+ c1c:	86 e8       	ldi	r24, 0x86	; 134
+ c1e:	90 e0       	ldi	r25, 0x00	; 0
+ c20:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+			LCD_MOVE_CURSOR(2,1);
+ c24:	82 e0       	ldi	r24, 0x02	; 2
+ c26:	90 e0       	ldi	r25, 0x00	; 0
+ c28:	61 e0       	ldi	r22, 0x01	; 1
+ c2a:	70 e0       	ldi	r23, 0x00	; 0
+ c2c:	0e 94 1d 05 	call	0xa3a	; 0xa3a <LCD_MOVE_CURSOR>
+			LCD_SEND_STRING("Welcome. ^^");
+ c30:	85 e9       	ldi	r24, 0x95	; 149
+ c32:	90 e0       	ldi	r25, 0x00	; 0
+ c34:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+			flag= 0X01;
+ c38:	81 e0       	ldi	r24, 0x01	; 1
+ c3a:	80 93 fa 00 	sts	0x00FA, r24
+			_delay_ms(300);
+			LCD_MOVE_CURSOR(1,12+i);
+			LCD_SEND_CAHR('*');
+		}
+		if((EEPROM_READ(PASS_LOCATION_1)==pass_arr[0]) && EEPROM_READ(PASS_LOCATION_2)== pass_arr[1] && EEPROM_READ(PASS_LOCATION_3)== pass_arr[2] && EEPROM_READ(PASS_LOCATION_4)== pass_arr[3])
+		{
+ c3e:	9a c0       	rjmp	.+308    	; 0xd74 <main+0x2e8>
+			LCD_SEND_STRING("Welcome. ^^");
+			flag= 0X01;
+		}
+		else
+		{
+			tries--;
+ c40:	80 91 f7 00 	lds	r24, 0x00F7
+ c44:	81 50       	subi	r24, 0x01	; 1
+ c46:	80 93 f7 00 	sts	0x00F7, r24
+			if(tries>0)
+ c4a:	88 23       	and	r24, r24
+ c4c:	41 f1       	breq	.+80     	; 0xc9e <main+0x212>
+			{
+				LCD_CLR_SCREEN();
+ c4e:	0e 94 13 05 	call	0xa26	; 0xa26 <LCD_CLR_SCREEN>
+				LCD_SEND_STRING("Wrong password! ");
+ c52:	c4 01       	movw	r24, r8
+ c54:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+ c58:	8f ef       	ldi	r24, 0xFF	; 255
+ c5a:	94 e3       	ldi	r25, 0x34	; 52
+ c5c:	ac e0       	ldi	r26, 0x0C	; 12
+ c5e:	81 50       	subi	r24, 0x01	; 1
+ c60:	90 40       	sbci	r25, 0x00	; 0
+ c62:	a0 40       	sbci	r26, 0x00	; 0
+ c64:	e1 f7       	brne	.-8      	; 0xc5e <main+0x1d2>
+ c66:	00 c0       	rjmp	.+0      	; 0xc68 <main+0x1dc>
+ c68:	00 00       	nop
+				_delay_ms(500);
+				LCD_MOVE_CURSOR(2,1);
+ c6a:	82 e0       	ldi	r24, 0x02	; 2
+ c6c:	90 e0       	ldi	r25, 0x00	; 0
+ c6e:	61 e0       	ldi	r22, 0x01	; 1
+ c70:	70 e0       	ldi	r23, 0x00	; 0
+ c72:	0e 94 1d 05 	call	0xa3a	; 0xa3a <LCD_MOVE_CURSOR>
+				LCD_SEND_CAHR(tries+48);
+ c76:	80 91 f7 00 	lds	r24, 0x00F7
+ c7a:	90 e0       	ldi	r25, 0x00	; 0
+ c7c:	c0 96       	adiw	r24, 0x30	; 48
+ c7e:	0e 94 e2 04 	call	0x9c4	; 0x9c4 <LCD_SEND_CAHR>
+				LCD_SEND_STRING(" Tries left.");
+ c82:	82 eb       	ldi	r24, 0xB2	; 178
+ c84:	90 e0       	ldi	r25, 0x00	; 0
+ c86:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+ c8a:	8f ef       	ldi	r24, 0xFF	; 255
+ c8c:	99 e6       	ldi	r25, 0x69	; 105
+ c8e:	a8 e1       	ldi	r26, 0x18	; 24
+ c90:	81 50       	subi	r24, 0x01	; 1
+ c92:	90 40       	sbci	r25, 0x00	; 0
+ c94:	a0 40       	sbci	r26, 0x00	; 0
+ c96:	e1 f7       	brne	.-8      	; 0xc90 <main+0x204>
+ c98:	00 c0       	rjmp	.+0      	; 0xc9a <main+0x20e>
+ c9a:	00 00       	nop
+ c9c:	6b c0       	rjmp	.+214    	; 0xd74 <main+0x2e8>
+				_delay_ms(1000);
+			}
+			else
+			{
+				LCD_CLR_SCREEN();
+ c9e:	0e 94 13 05 	call	0xa26	; 0xa26 <LCD_CLR_SCREEN>
+				LCD_SEND_STRING("Wrong password! ");
+ ca2:	c4 01       	movw	r24, r8
+ ca4:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+ ca8:	8f ef       	ldi	r24, 0xFF	; 255
+ caa:	93 ec       	ldi	r25, 0xC3	; 195
+ cac:	a9 e0       	ldi	r26, 0x09	; 9
+ cae:	81 50       	subi	r24, 0x01	; 1
+ cb0:	90 40       	sbci	r25, 0x00	; 0
+ cb2:	a0 40       	sbci	r26, 0x00	; 0
+ cb4:	e1 f7       	brne	.-8      	; 0xcae <main+0x222>
+ cb6:	00 c0       	rjmp	.+0      	; 0xcb8 <main+0x22c>
+ cb8:	00 00       	nop
+				_delay_ms(400);
+				LCD_MOVE_CURSOR(2,1);
+ cba:	82 e0       	ldi	r24, 0x02	; 2
+ cbc:	90 e0       	ldi	r25, 0x00	; 0
+ cbe:	61 e0       	ldi	r22, 0x01	; 1
+ cc0:	70 e0       	ldi	r23, 0x00	; 0
+ cc2:	0e 94 1d 05 	call	0xa3a	; 0xa3a <LCD_MOVE_CURSOR>
+				LCD_SEND_STRING("No tries left.");
+ cc6:	c3 01       	movw	r24, r6
+ cc8:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+ ccc:	8f ef       	ldi	r24, 0xFF	; 255
+ cce:	95 ea       	ldi	r25, 0xA5	; 165
+ cd0:	ae e0       	ldi	r26, 0x0E	; 14
+ cd2:	81 50       	subi	r24, 0x01	; 1
+ cd4:	90 40       	sbci	r25, 0x00	; 0
+ cd6:	a0 40       	sbci	r26, 0x00	; 0
+ cd8:	e1 f7       	brne	.-8      	; 0xcd2 <main+0x246>
+ cda:	00 c0       	rjmp	.+0      	; 0xcdc <main+0x250>
+ cdc:	00 00       	nop
+				_delay_ms(600);
+				LCD_CLR_SCREEN();
+ cde:	0e 94 13 05 	call	0xa26	; 0xa26 <LCD_CLR_SCREEN>
+				LCD_SEND_STRING("Try agin after");
+ ce2:	c2 01       	movw	r24, r4
+ ce4:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+				LCD_MOVE_CURSOR(2,1);
+ ce8:	82 e0       	ldi	r24, 0x02	; 2
+ cea:	90 e0       	ldi	r25, 0x00	; 0
+ cec:	61 e0       	ldi	r22, 0x01	; 1
+ cee:	70 e0       	ldi	r23, 0x00	; 0
+ cf0:	0e 94 1d 05 	call	0xa3a	; 0xa3a <LCD_MOVE_CURSOR>
+				LCD_SEND_STRING("later.");
+ cf4:	c1 01       	movw	r24, r2
+ cf6:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+ cfa:	8f ef       	ldi	r24, 0xFF	; 255
+ cfc:	93 ec       	ldi	r25, 0xC3	; 195
+ cfe:	a9 e0       	ldi	r26, 0x09	; 9
+ d00:	81 50       	subi	r24, 0x01	; 1
+ d02:	90 40       	sbci	r25, 0x00	; 0
+ d04:	a0 40       	sbci	r26, 0x00	; 0
+ d06:	e1 f7       	brne	.-8      	; 0xd00 <main+0x274>
+ d08:	00 c0       	rjmp	.+0      	; 0xd0a <main+0x27e>
+ d0a:	00 00       	nop
+				_delay_ms(400);
+				LCD_CLR_SCREEN();
+ d0c:	0e 94 13 05 	call	0xa26	; 0xa26 <LCD_CLR_SCREEN>
+				LCD_SEND_STRING("Locker closed. --)");
+ d10:	84 ee       	ldi	r24, 0xE4	; 228
+ d12:	90 e0       	ldi	r25, 0x00	; 0
+ d14:	0e 94 04 05 	call	0xa08	; 0xa08 <LCD_SEND_STRING>
+				flag=1;
+ d18:	81 e0       	ldi	r24, 0x01	; 1
+ d1a:	80 93 fa 00 	sts	0x00FA, r24
+ d1e:	2a c0       	rjmp	.+84     	; 0xd74 <main+0x2e8>
+	}
+	
+    while(!flag)
+    {
+        //TODO:: Please write your application code 
+		pass_arr[0] = pass_arr[1] = pass_arr[2] = pass_arr[3]= NOT_PRESSED;
+ d20:	0f ef       	ldi	r16, 0xFF	; 255
+ d22:	10 e0       	ldi	r17, 0x00	; 0
+ d24:	78 01       	movw	r14, r16
+ d26:	08 94       	sec
+ d28:	e1 08       	sbc	r14, r1
+ d2a:	f1 08       	sbc	r15, r1
+		LCD_CLR_SCREEN();
+		LCD_SEND_STRING("write pass:");
+ d2c:	0f 2e       	mov	r0, r31
+ d2e:	fa e7       	ldi	r31, 0x7A	; 122
+ d30:	cf 2e       	mov	r12, r31
+ d32:	f0 e0       	ldi	r31, 0x00	; 0
+ d34:	df 2e       	mov	r13, r31
+ d36:	f0 2d       	mov	r31, r0
+			LCD_SEND_CAHR(pass_arr[i]);
+			_delay_ms(300);
+			LCD_MOVE_CURSOR(1,12+i);
+			LCD_SEND_CAHR('*');
+		}
+		if((EEPROM_READ(PASS_LOCATION_1)==pass_arr[0]) && EEPROM_READ(PASS_LOCATION_2)== pass_arr[1] && EEPROM_READ(PASS_LOCATION_3)== pass_arr[2] && EEPROM_READ(PASS_LOCATION_4)== pass_arr[3])
+ d38:	0f 2e       	mov	r0, r31
+ d3a:	fc ef       	ldi	r31, 0xFC	; 252
+ d3c:	af 2e       	mov	r10, r31
+ d3e:	f0 e0       	ldi	r31, 0x00	; 0
+ d40:	bf 2e       	mov	r11, r31
+ d42:	f0 2d       	mov	r31, r0
+				_delay_ms(1000);
+			}
+			else
+			{
+				LCD_CLR_SCREEN();
+				LCD_SEND_STRING("Wrong password! ");
+ d44:	0f 2e       	mov	r0, r31
+ d46:	f1 ea       	ldi	r31, 0xA1	; 161
+ d48:	8f 2e       	mov	r8, r31
+ d4a:	f0 e0       	ldi	r31, 0x00	; 0
+ d4c:	9f 2e       	mov	r9, r31
+ d4e:	f0 2d       	mov	r31, r0
+				_delay_ms(400);
+				LCD_MOVE_CURSOR(2,1);
+				LCD_SEND_STRING("No tries left.");
+ d50:	0f 2e       	mov	r0, r31
+ d52:	ff eb       	ldi	r31, 0xBF	; 191
+ d54:	6f 2e       	mov	r6, r31
+ d56:	f0 e0       	ldi	r31, 0x00	; 0
+ d58:	7f 2e       	mov	r7, r31
+ d5a:	f0 2d       	mov	r31, r0
+				_delay_ms(600);
+				LCD_CLR_SCREEN();
+				LCD_SEND_STRING("Try agin after");
+ d5c:	0f 2e       	mov	r0, r31
+ d5e:	fe ec       	ldi	r31, 0xCE	; 206
+ d60:	4f 2e       	mov	r4, r31
+ d62:	f0 e0       	ldi	r31, 0x00	; 0
+ d64:	5f 2e       	mov	r5, r31
+ d66:	f0 2d       	mov	r31, r0
+				LCD_MOVE_CURSOR(2,1);
+				LCD_SEND_STRING("later.");
+ d68:	0f 2e       	mov	r0, r31
+ d6a:	fd ed       	ldi	r31, 0xDD	; 221
+ d6c:	2f 2e       	mov	r2, r31
+ d6e:	f0 e0       	ldi	r31, 0x00	; 0
+ d70:	3f 2e       	mov	r3, r31
+ d72:	f0 2d       	mov	r31, r0
+			EEPROM_WRITE(PASS_LOCATION_1+i,pass_val);
+		}
+		EEPROM_WRITE(STATUS_LOCATION, 0X00);	
+	}
+	
+    while(!flag)
+ d74:	80 91 fa 00 	lds	r24, 0x00FA
+ d78:	88 23       	and	r24, r24
+ d7a:	09 f4       	brne	.+2      	; 0xd7e <main+0x2f2>
+ d7c:	e1 ce       	rjmp	.-574    	; 0xb40 <main+0xb4>
+				
+			}
+		}
+		
+    }
+}
+ d7e:	80 e0       	ldi	r24, 0x00	; 0
+ d80:	90 e0       	ldi	r25, 0x00	; 0
+ d82:	df 91       	pop	r29
+ d84:	cf 91       	pop	r28
+ d86:	1f 91       	pop	r17
+ d88:	0f 91       	pop	r16
+ d8a:	ff 90       	pop	r15
+ d8c:	ef 90       	pop	r14
+ d8e:	df 90       	pop	r13
+ d90:	cf 90       	pop	r12
+ d92:	bf 90       	pop	r11
+ d94:	af 90       	pop	r10
+ d96:	9f 90       	pop	r9
+ d98:	8f 90       	pop	r8
+ d9a:	7f 90       	pop	r7
+ d9c:	6f 90       	pop	r6
+ d9e:	5f 90       	pop	r5
+ da0:	4f 90       	pop	r4
+ da2:	3f 90       	pop	r3
+ da4:	2f 90       	pop	r2
+ da6:	08 95       	ret
+
+00000da8 <_exit>:
+ da8:	f8 94       	cli
+
+00000daa <__stop_program>:
+ daa:	ff cf       	rjmp	.-2      	; 0xdaa <__stop_program>
